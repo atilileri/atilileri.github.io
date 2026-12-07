@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+// Privacy policy for the "memex" Google OAuth client, a personal tool that
+// only Atıl signs in to. Google requires this URL on the consent screen.
+---
+
+<BaseLayout title="Privacy" currentPath="/privacy">
+  <div class="px-6 md:px-12 max-w-3xl mx-auto w-full min-w-0">
+    <h1 class="text-4xl md:text-6xl font-black tracking-tighter uppercase mb-12">Privacy</h1>
+    <div class="space-y-6 text-lg leading-relaxed text-on-surface-variant">
+      <p>
+        This website does not collect personal data, use cookies or run
+        analytics.
+      </p>
+      <p>
+        <strong>memex</strong> is a personal tool. Only its owner signs in
+        to it. It reads and writes the owner's own Google Drive, Google
+        Docs and YouTube playlists to keep private notes. It does not share
+        that data with anyone or sell it, and it stores it only in the
+        owner's own Google Drive and private GitHub repositories.
+      </p>
+      <p>
+        You can remove its access at any time at
+        <a class="text-primary underline" href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.
+      </p>
+      <p>Last updated: 7 December 2026.</p>
+    </div>
+  </div>
+</BaseLayout>
