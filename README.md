@@ -11,55 +11,67 @@ Personal website and digital garden of Atıl İlerialkan, built with [Astro](htt
 
 ### Styling
 - **[Tailwind CSS 4.0](https://tailwindcss.com)** - Utility-first CSS via Vite plugin (`@tailwindcss/vite`)
-- No custom CSS framework; all styling via Tailwind utilities
+- Custom CSS where utilities don't reach: `src/styles/global.css`, `src/styles/bday26.css`, and a `theme-asml.css` per deck under `src/pages/decks/`
 
 ### Content System
-Astro Content Collections with Zod schema validation:
+Astro Content Collections with Zod schema validation, defined in `src/content.config.ts`:
 
-| Collection | Location | Schema Fields |
-|------------|----------|---------------|
-| `blog` | `src/content/blog/` | `title`, `description`, `pubDate`, `updatedDate?`, `heroImage?`, `tags[]`, `draft`, `lang` (en/tr), `translationId?` |
-| `garden` | `src/content/garden/` | `title`, `description?`, `lastUpdated`, `status` (seedling/budding/evergreen), `tags[]` |
-| `projects` | `src/content/projects/` | `title`, `description`, `image?`, `link?`, `github?`, `tags[]`, `featured`, `order` |
-| `sports` | `src/content/sports/` | `title`, `role?`, `location`, `startDate`, `endDate?`, `current`, `image?`, `type` (sports/volunteering) |
+| Collection | Loader | Schema Fields |
+|------------|--------|---------------|
+| `blog` | glob `src/content/blog/**/*.{md,mdx}` | `title`, `description`, `pubDate`, `updatedDate?`, `heroImage?`, `tags[]`, `draft`, `lang` (en/tr), `translationId?` |
+| `garden` | glob `src/content/garden/**/*.{md,mdx}` | `title`, `description`, `lastUpdated`, `status` (seedling/budding/evergreen), `kind` (project/deck/note), `tags[]`, `link?`, `github?`, `featured`, `order` |
+| `dutchLessons` | glob `src/content/nederlands/lessons/**/*.{md,mdx}` | `title`, `description`, `date`, `objective`, `items[]` |
+| `dutchTeksten` | glob `src/content/nederlands/teksten/**/*.md` | `title`, `date`, `session`, `items[]`, `gist`, `prompts[]` |
+| `dutchSessions` | glob `src/content/nederlands/sessions/**/*.md` | `number`, `title`, `date`, `theme`, `objective`, `angle`, `lessons[]`, `teksten[]`, `episode?`, `intakes[]`, `limits[]`, `prompts[]` |
+| `dutchItems` | file `docs/dutch/items.yml` | `nl`, `article?`, `tr`, `en`, `bridge?`, `hook?`, `trap?`, `split?`, `pictures?` |
 
-Content loaded via `astro/loaders` glob loader for `**/*.{md,mdx}` files.
+The docent skill (`.agents/skills/docent/`) writes the Dutch collections.
 
 ### Integrations
 - `@astrojs/mdx` - MDX support for JSX components in markdown
-- `@astrojs/sitemap` - Automatic sitemap generation
-- `@astrojs/rss` - RSS feed generation
+- `@astrojs/sitemap` - Automatic sitemap generation (skips the hidden `/20261209/` pages)
+- `@astrojs/rss` - RSS feed generation from the blog collection
 - `sharp` - Image optimization
+- `reveal.js` - Slide decks under `/decks/`
+- `smplr` - Piano samples for the bday26 games
+- `js-yaml` - Reads the YAML in `docs/dutch/`
 
 ## Project Structure
 
 ```
 ├── src/
-│   ├── components/          # Reusable Astro components
-│   │   ├── Footer.astro
-│   │   ├── PipelineVisualizer.astro
-│   │   └── TopBar.astro
-│   ├── content/             # Markdown/MDX content collections
-│   │   ├── blog/           # 15+ posts
-│   │   ├── garden/         # Digital garden entries
-│   │   ├── projects/       # Portfolio projects
-│   │   └── sports/         # Sports/volunteering history
-│   ├── content.config.ts   # Collection schemas (Zod)
-│   ├── layouts/            # Page layout templates
-│   ├── pages/              # File-based routing
-│   │   ├── index.astro     # Homepage
-│   │   ├── cv.astro        # CV/Resume page
-│   │   ├── now.astro       # /now page
-│   │   ├── sports.astro    # Sports timeline
-│   │   ├── blog/           # Blog index + posts
-│   │   ├── garden/         # Digital garden
-│   │   ├── portfolio/      # Projects showcase
-│   │   └── rss.xml.js      # RSS feed endpoint
-│   └── styles/             # Global styles
-├── public/                 # Static assets (images, fonts)
-├── astro.config.mjs        # Site config + integrations
-├── tsconfig.json           # TypeScript configuration
-└── dist/                   # Build output (gitignored)
+│   ├── components/          # Footer, TopBar, PipelineVisualizer
+│   │   ├── bday26/          # Birthday games UI
+│   │   ├── deck/            # reveal.js deck components
+│   │   └── dutch/           # Dutch-learning UI
+│   ├── content/
+│   │   ├── blog/            # Posts (EN/TR pairs)
+│   │   ├── garden/          # Digital garden entries
+│   │   └── nederlands/      # lessons/, teksten/, sessions/ (written by docent)
+│   ├── content.config.ts    # Collection schemas (Zod)
+│   ├── layouts/             # BaseLayout, BdayLayout
+│   ├── lib/                 # asml-ai/, bday26/, dutch/ logic
+│   ├── pages/               # File-based routing
+│   │   ├── index.astro      # Homepage
+│   │   ├── cv.astro         # CV/Resume page
+│   │   ├── now.astro        # /now page
+│   │   ├── blog/            # Blog index + posts
+│   │   ├── garden/          # Digital garden
+│   │   ├── decks/           # asml-ai/ talk, showcase-for-asml/
+│   │   ├── nederlands/      # Dutch-learning journey
+│   │   ├── 20261209/        # Hidden birthday games (noindex, not in sitemap)
+│   │   └── rss.xml.js       # RSS feed endpoint
+│   └── styles/              # global.css, bday26.css
+├── public/                  # Static assets (images, fonts, 20261209/ media)
+├── docs/                    # adr/, agents/, per-context docs + GLOSSARY (asml-ai, bday26, dutch, site), research/, user-research/
+├── tests/                   # Playwright: asml-ai/ (deck goldens), bday26/ (smoke)
+├── tools/                   # cv/ print check, media/ offline transcribe and OCR helpers
+├── .agents/skills/docent/   # Repo skill (linked from .claude/skills/)
+├── AGENTS.md, CLAUDE.md     # Agent instructions
+├── GLOSSARY-MAP.md          # Index of the per-context glossaries
+├── astro.config.mjs         # Site config + integrations
+├── playwright.config.ts     # Builds, previews on :4331, runs the browser tests
+└── dist/                    # Build output (gitignored)
 ```
 
 ## Development
@@ -71,18 +83,26 @@ Content loaded via `astro/loaders` glob loader for `**/*.{md,mdx}` files.
 ### Commands
 
 ```bash
-npm install          # Install dependencies
-npm run dev          # Dev server at localhost:4321
-npm run build        # Production build to ./dist/
-npm run preview      # Preview production build locally
+npm install                # Install dependencies
+npm run dev                # Dev server at localhost:4321
+npm run build              # Production build to ./dist/
+npm run preview            # Preview production build locally
+npm run check              # astro check (types and diagnostics)
+npm test                   # node:test for docent scripts and bday26 logic
+npm run test:deck          # Playwright screenshot goldens for the asml-ai deck
+npm run test:deck:goldens  # Update those goldens
+npm run test:smoke         # Playwright smoke tests for the bday26 games
 ```
 
 ### Configuration
-Site URL configured in `astro.config.mjs`:
+Site URL, integrations and Vite plugins are in `astro.config.mjs`:
 ```javascript
 export default defineConfig({
   site: "https://atilileri.github.io",
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    sitemap({ filter: (page) => !page.includes("/20261209/") }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
@@ -103,17 +123,7 @@ The site builds to `./dist/` and deploys automatically on every push.
 
 ## Dependencies
 
-```json
-{
-  "astro": "^6.1.5",
-  "@astrojs/mdx": "^5.0.0",
-  "@astrojs/rss": "^4.0.0",
-  "@astrojs/sitemap": "^3.3.0",
-  "tailwindcss": "^4.0.0",
-  "@tailwindcss/vite": "^4.0.0",
-  "sharp": "^0.33.0"
-}
-```
+See `package.json`. Runtime: `astro`, `@astrojs/mdx`, `@astrojs/rss`, `@astrojs/sitemap`, `tailwindcss`, `@tailwindcss/vite`, `sharp`, `reveal.js`, `smplr`, `js-yaml`. Dev: `typescript`, `@astrojs/check`, `@playwright/test`, `playwright`.
 
 All dependencies are ESM-only (`"type": "module"`).
 
