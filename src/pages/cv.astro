@@ -6,7 +6,7 @@ import { contact } from "../data/contact";
 // for a recruiter and for the parser that reads the PDF first. See
 // docs/adr/0002-the-cv-page-is-the-pdf.md.
 const summary =
-  "Software design engineer with over a decade in safety-critical systems — avionics, medical imaging and semiconductor lithography. At ASML since 2022 on DUV image align software in C, C++, Python and Julia, and Scrum Master for the team. Earlier, led teams and architected products: a model-based design suite, and a neural-network system for early breast-cancer detection. MSc in multimedia computing, with published work on deep learning for speech signals.";
+  "Software design engineer with over a decade in safety-critical systems — avionics, medical imaging and semiconductor lithography. At ASML since 2022, owning TWINSCAN lithography software features end to end — calibration and metrology, diagnostics, test automation and legacy modernization — in C, C++, Python and Julia; introduced AI-assisted engineering workflows, and Scrum Master for the team. Earlier, led teams and architected products: a model-based design suite, and a neural-network system for early breast-cancer detection. MSc in multimedia computing, with published work on deep learning for speech signals.";
 ---
 
 <BaseLayout title="Curriculum Vitae" currentPath="/cv/">
@@ -115,16 +115,20 @@ const summary =
             >
           </div>
           <p class="text-on-surface/70 leading-relaxed max-w-2xl text-sm">
-            Spearheaded software development and engineering within the MX
-            Exposure Imaging division, focusing on <strong
-              >DUV (Deep Ultraviolet) Image Align Software</strong
-            >. Designed and implemented robust solutions utilizing <strong
-              >C</strong>, <strong
-              >C++</strong>, <strong>Python</strong>, and <strong>Julia</strong>.
-            Additionally, served as <strong>Scrum Master</strong>, facilitating <strong
-              >agile methodologies</strong
-            > and optimizing team delivery pipelines.
+            Own complex <strong>TWINSCAN XT</strong> software features end to end,
+            from requirements and architecture through implementation, qualification,
+            patch release and production integration, in the MX Exposure Imaging
+            division (<strong>DUV image align, calibration and metrology</strong>).
+            Also <strong>Scrum Master</strong> for the team.
           </p>
+          <ul class="list-disc pl-5 text-on-surface/70 leading-relaxed max-w-2xl text-sm flex flex-col gap-1">
+            <li>Modernized legacy calibration and metrology software, adapting newer DUV and NXT solutions to the XT platform.</li>
+            <li>Delivered standardized diagnostics: data models, XML/XSD schemas, failure diagnostics and retention controls.</li>
+            <li>Designed risk-based verification from unit and <strong>Robot Framework</strong> tests to machine-level qualification; analyzed about 1,800 tests and found more than 20 flaky cases.</li>
+            <li>Led release engineering across service-pack baselines (patches, <strong>Bazel</strong> dependencies, integration blockers) and helped move from ClearCase to <strong>GitHub</strong> with reusable <strong>CI/CD</strong> workflows and quality gates.</li>
+            <li>Aligned architects, integration teams, component owners and suppliers; set up delivery guidance and technical-debt tracking for legacy components.</li>
+            <li>Introduced <strong>AI-assisted engineering</strong> workflows (LLM coding agents) for legacy-code analysis, testing, documentation and migration, with expert review on critical decisions; gave AI talks up to company-wide audiences.</li>
+          </ul>
           <div class="flex flex-wrap gap-2 mt-2">
             <span
               class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
@@ -145,6 +149,30 @@ const summary =
             <span
               class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
               >DUV Exposure</span
+            >
+            <span
+              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
+              >C++</span
+            >
+            <span
+              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
+              >Robot Framework</span
+            >
+            <span
+              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
+              >Bazel</span
+            >
+            <span
+              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
+              >CI/CD</span
+            >
+            <span
+              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
+              >Test Automation</span
+            >
+            <span
+              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
+              >AI-Assisted Engineering</span
             >
           </div>
         </div>
