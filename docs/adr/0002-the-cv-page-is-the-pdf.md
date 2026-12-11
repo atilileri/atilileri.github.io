@@ -25,7 +25,9 @@ row of tags under each job reads as noise and repeats the same words seven times
 screen the cloud is a set of tags per group; on paper each group prints as one
 comma-separated line (`Languages: C, C++, Python, …`), because a parser may run adjacent
 tag boxes together into one word. Both come from the one `skills` list at the top of the
-page, so they cannot disagree.
+page, so they cannot disagree. On a wide screen the cloud sits in the Experience
+section's left column, beside the jobs, to save height; phones and paper get it as its own
+Skills block after Experience, because both lay the page out as one column.
 
 A block that the paper does not want carries `data-screen-only`. The rule that hides those
 blocks is written **after** the one-column rule, because the two selectors carry equal
