@@ -344,8 +344,12 @@ const skills: { group: string; items: string[] }[] = [
               Processing
             </p>
             <p class="text-on-surface/40 text-[0.75rem] italic mt-2">
-              Thesis: Speaker and Posture Classification using Instantaneous
-              Acoustic Features of Breath Signals
+              Thesis: <a
+                class="hover:text-primary transition-colors underline underline-offset-2"
+                href="/thesis/ilerialkan-msc-thesis-2019.pdf"
+                >Speaker and Posture Classification using Instantaneous Acoustic
+                Features of Breath Signals</a
+              > (2019)
             </p>
             <div class="mt-6">
               <img
@@ -355,25 +359,18 @@ const skills: { group: string; items: string[] }[] = [
                 class="w-full max-w-2xl rounded-sm border border-on-surface/10 shadow-sm cursor-zoom-in hover:opacity-90 transition-opacity"
               />
             </div>
-            <p
-              class="text-on-surface/70 leading-relaxed text-sm mt-4 max-w-2xl"
+            <ul
+              class="list-disc pl-5 text-on-surface/70 leading-relaxed text-sm mt-4 max-w-2xl flex flex-col gap-1"
             >
-              Developed a novel <span class="font-bold"
-                >hybrid CNN-RNN architecture</span
-              > to classify speakers and physical postures using acoustic breath signals.
-              I curated <span class="font-bold">BreathBase</span>, a
-              comprehensive dataset of over 5,000 instances, to train and
-              evaluate deep learning models. By employing the <span
-                class="font-bold">Hilbert-Huang Transform</span
-              >, I extracted high-dimensional features from non-stationary
-              signals. Through optimization with <span class="font-bold"
-                >LSTM/GRU layers</span
-              > and <span class="font-bold">model ensembling</span>, the system
-              achieved <span class="font-bold">87% speaker identification</span> and
-              <span class="font-bold">98% posture recognition</span> accuracy, significantly
-              outperforming traditional <span class="font-bold">SVM</span> and <span
-                class="font-bold">kNN-DTW</span
-              > baselines.
+              <li>Classified speakers and body postures from the breaths between words alone, so no speech content is needed: a privacy-preserving biometric.</li>
+              <li>Extracted instantaneous frequency, magnitude and phase features with the <strong>Hilbert-Huang transform</strong>, and classified them with <strong>CNN-RNN</strong> networks (LSTM/GRU, ensembled).</li>
+              <li>Built and published <strong>BreathBase</strong>: over 5,000 breaths from 20 speakers in 5 postures, recorded with 4 microphones.</li>
+              <li>Reached <strong>87% speaker accuracy</strong> among 20 speakers and <strong>98% posture accuracy</strong> over 3 postures (87% over 5), ahead of SVM, LSTM and kNN-DTW baselines.</li>
+            </ul>
+            <p class="text-on-surface/60 text-[0.75rem] mt-3">
+              <a class="hover:text-primary transition-colors" href="/thesis/ilerialkan-msc-thesis-2019.pdf">Thesis (PDF)</a>
+              · <a class="hover:text-primary transition-colors" href="https://arxiv.org/abs/2005.12230">arXiv:2005.12230</a>
+              · <a class="hover:text-primary transition-colors" href="https://doi.org/10.5281/zenodo.3841039">BreathBase dataset</a>
             </p>
           </div>
           <span class="text-[1rem] font-black tabular-nums md:text-right"
