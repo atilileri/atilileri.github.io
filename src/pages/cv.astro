@@ -6,7 +6,27 @@ import { contact } from "../data/contact";
 // for a recruiter and for the parser that reads the PDF first. See
 // docs/adr/0002-the-cv-page-is-the-pdf.md.
 const summary =
-  "Software design engineer with over a decade in safety-critical systems: five aerospace and defense programs and two healthcare programs, across every life-cycle phase under DO-178C, and now semiconductor lithography. At ASML since 2022, leading AI-assisted engineering and speaking on AI across the company, while owning TWINSCAN lithography software features end to end in C, C++, Python and Julia. Earlier, led teams and architected products: a model-based design suite, and a neural-network system for early breast-cancer detection. MSc in multimedia computing, with published work on deep learning for speech signals.";
+  "Software engineer who ships safety-critical code and builds the AI workflows around it. Over a decade across five aerospace and defense programs, two healthcare programs and semiconductor lithography, through every life-cycle phase under DO-178C. At ASML since 2022, owning TWINSCAN software features end to end and leading AI-assisted engineering, with AI talks up to company-wide audiences. Former team lead and architect; MSc with published deep-learning research.";
+
+// Side projects from the last year, all on the GitHub profile linked above, so
+// no per-project links here.
+const projects: { name: string; text: string }[] = [
+  {
+    name: "memex",
+    text: "a self-updating private knowledge base; scheduled pipelines turn coding sessions, notes, videos, podcasts and AI chats into a searchable wiki.",
+  },
+  {
+    name: "Agent tooling",
+    text: "a curated skills library for Claude Code and GitHub Copilot, and Devlin, an automated plan, build and review loop for existing repositories.",
+  },
+  {
+    name: "AI apps",
+    text: "Blogger (LangGraph: a link becomes a bilingual post, with human approval at every step), Docent (an agent that teaches Dutch), and the Flutter learning apps Glotist and PolyKart.",
+  },
+];
+
+const motivation =
+  "I learn by building and move toward hard problems: flight software, then medical AI, then lithography. Now I bring AI agents into real engineering with the discipline safety-critical work taught me: verify on the real thing, keep a human at the gates that matter, and teach the team what works.";
 
 // One skills cloud for the whole CV. The screen shows it as tags; the printed
 // sheet prints each group as one comma-separated line, which a parser maps to
@@ -116,6 +136,27 @@ const skills: { group: string; items: string[] }[] = [
           {summary}
         </p>
 
+        <div id="cv-projects" class="mt-4 max-w-3xl text-sm leading-relaxed">
+          <p class="font-bold uppercase tracking-[0.1em] text-[0.7rem]">
+            Recent projects, built with AI coding agents
+          </p>
+          <ul class="list-disc pl-5 mt-2 flex flex-col gap-1 text-on-surface/80">
+            {
+              projects.map(({ name, text }) => (
+                <li>
+                  <strong>{name}</strong>: {text}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <p id="cv-motivation" class="mt-4 max-w-3xl text-sm leading-relaxed text-on-surface/80">
+          <span class="font-bold uppercase tracking-[0.1em] text-[0.7rem] text-on-surface"
+            >Motivation</span
+          > — {motivation}
+        </p>
+
         <p id="cv-languages" class="mt-4 text-sm text-on-surface/70">
           <span class="font-bold uppercase tracking-[0.1em] text-[0.7rem]"
             >Languages</span
@@ -132,21 +173,13 @@ const skills: { group: string; items: string[] }[] = [
         <h2 class="text-[2rem] font-black tracking-tighter uppercase mb-8">
           Experience
         </h2>
-        <p
-          data-screen-only
-          class="text-[0.75rem] uppercase tracking-[0.1em] text-on-surface/40 leading-relaxed max-w-[250px]"
-        >
-          Applying <strong>AI-assisted engineering</strong> with LLM coding agents
-          to safety-critical software. <br /><br /> Over a decade in avionics,
-          embedded, medical and lithography software.
-        </p>
 
         <!-- The skills cloud, beside the jobs on wide screens. Phones and paper
              use the Skills block after Experience instead; both read `skills`. -->
         <div
           id="cv-skill-cloud"
           data-screen-only
-          class="hidden md:flex flex-col gap-6 mt-12 max-w-[320px]"
+          class="hidden md:flex flex-col gap-6 max-w-[320px]"
         >
           {
             skills.map(({ group, items }) => (
@@ -352,23 +385,30 @@ const skills: { group: string; items: string[] }[] = [
       <div class="col-span-12 md:col-span-8 flex flex-col gap-8 print:gap-1 text-sm">
         {
           skills.map(({ group, items }) => (
-            <div>
-              <h4 class="print:hidden text-[0.75rem] uppercase tracking-[0.2em] font-black mb-3 text-primary">
+            <div class="print:hidden">
+              <h4 class="text-[0.75rem] uppercase tracking-[0.2em] font-black mb-3 text-primary">
                 {group}
               </h4>
-              <div class="print:hidden flex flex-wrap gap-2">
+              <div class="flex flex-wrap gap-2">
                 {items.map((item) => (
                   <span class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold">
                     {item}
                   </span>
                 ))}
               </div>
-              <p class="hidden print:block text-sm print:text-[9pt] print:leading-snug">
-                <strong>{group}:</strong> {items.join(", ")}
-              </p>
             </div>
           ))
         }
+        <p class="hidden print:block text-[9pt] leading-snug">
+          {
+            skills.map(({ group, items }, i) => (
+              <span>
+                <strong>{group}:</strong> {items.join(", ")}
+                {i < skills.length - 1 ? "; " : "."}
+              </span>
+            ))
+          }
+        </p>
       </div>
     </section>
 
@@ -429,7 +469,7 @@ const skills: { group: string; items: string[] }[] = [
           >
         </div>
         <div
-          class="flex flex-col md:flex-row justify-between gap-4 border-b border-on-surface/5 pb-6"
+          class="flex flex-col md:flex-row justify-between gap-4"
         >
           <div>
             <h3 class="text-[1.25rem] font-bold">
@@ -506,7 +546,12 @@ const skills: { group: string; items: string[] }[] = [
           >
             Publications
           </h4>
-          <ul class="flex flex-col gap-4">
+          <p class="hidden print:block text-sm">
+            Speaker and Posture Classification using Instantaneous Intraspeech
+            Breathing Features, arXiv:2005.12230 (2020) · BreathBase:
+            Intra-Speech Breathing Dataset, 10.5281/zenodo.3841039 (2020)
+          </p>
+          <ul class="print:hidden flex flex-col gap-4">
             <li class="flex flex-col border-b border-on-surface/5 pb-3">
               <span class="font-bold"
                 >Speaker and Posture Classification using Instantaneous

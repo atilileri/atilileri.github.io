@@ -22,8 +22,9 @@ at **three A4 pages**.
 Job entries are **short bullets**, and the CV has **one skills cloud** instead of a tag row
 under every job. A parser maps a "Skills" section straight into its skills field, while a
 row of tags under each job reads as noise and repeats the same words seven times. On
-screen the cloud is a set of tags per group; on paper each group prints as one
-comma-separated line (`Languages: C, C++, Python, …`), because a parser may run adjacent
+screen the cloud is a set of tags per group; on paper the groups print as one flowing
+paragraph (`Languages: C, C++, Python, …; Data: …`), which saves the half-empty line each group
+left, because a parser may run adjacent
 tag boxes together into one word. Both come from the one `skills` list at the top of the
 page, so they cannot disagree. On a wide screen the cloud sits in the Experience
 section's left column, beside the jobs, to save height; phones and paper get it as its own
