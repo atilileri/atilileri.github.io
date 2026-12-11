@@ -136,6 +136,31 @@ const skills: { group: string; items: string[] }[] = [
           to safety-critical software. <br /><br /> Over a decade in avionics,
           embedded, medical and lithography software.
         </p>
+
+        <!-- The skills cloud, beside the jobs on wide screens. Phones and paper
+             use the Skills block after Experience instead; both read `skills`. -->
+        <div
+          id="cv-skill-cloud"
+          data-screen-only
+          class="hidden md:flex flex-col gap-6 mt-12 max-w-[320px]"
+        >
+          {
+            skills.map(({ group, items }) => (
+              <div>
+                <h4 class="text-[0.7rem] uppercase tracking-[0.2em] font-black mb-2 text-primary">
+                  {group}
+                </h4>
+                <div class="flex flex-wrap gap-1.5">
+                  {items.map((item) => (
+                    <span class="text-[0.6rem] border border-on-surface/10 px-1.5 py-0.5 uppercase tracking-wider font-bold">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
       </div>
 
       <div class="col-span-12 md:col-span-8 flex flex-col gap-16">
@@ -228,6 +253,28 @@ const skills: { group: string; items: string[] }[] = [
           </ul>
         </div>
 
+        <!-- Studies: a pointer only; the details live in Education. On paper it
+             prints as one line, since Education follows on the same sheet. -->
+        <div class="flex flex-col gap-4" data-compact-in-print>
+          <div
+            class="flex justify-between items-baseline border-b border-on-surface/5 pb-4"
+          >
+            <h3 class="text-[1.5rem] font-bold tracking-tight">
+              MSc. in Multimedia Informatics / Middle East Technical University
+            </h3>
+            <span class="text-[1rem] font-black tabular-nums"
+              >2016 — 2019</span
+            >
+          </div>
+          <p class="text-on-surface/70 leading-relaxed max-w-2xl text-sm">
+            Alongside work: deep learning on speech signals; thesis on
+            privacy-preserving speaker and posture classification. <a
+              class="text-primary hover:underline"
+              href="#education">Details in Education</a
+            >.
+          </p>
+        </div>
+
         <!-- Job 5 -->
         <div class="flex flex-col gap-4">
           <div
@@ -284,13 +331,13 @@ const skills: { group: string; items: string[] }[] = [
       </div>
     </section>
 
-    <div class="h-px w-full bg-on-surface/10 mb-24"></div>
+    <div class="md:hidden h-px w-full bg-on-surface/10 mb-24"></div>
 
-    <!-- Skills: one cloud for the whole CV. Tags on screen, one comma-separated
-         line per group on paper. See docs/adr/0002. -->
+    <!-- Skills for phones (tags) and paper (one comma-separated line per group).
+         Wide screens show the same list beside the jobs. See docs/adr/0002. -->
     <section
       id="cv-skills"
-      class="grid grid-cols-12 gap-6 md:gap-8 mb-32 [&>*]:min-w-0"
+      class="grid md:hidden grid-cols-12 gap-6 md:gap-8 mb-32 [&>*]:min-w-0"
     >
       <div class="col-span-12 md:col-span-4 mb-8 md:mb-0">
         <h2 class="text-[2rem] font-black tracking-tighter uppercase mb-8">
@@ -324,7 +371,7 @@ const skills: { group: string; items: string[] }[] = [
     <div class="h-px w-full bg-on-surface/10 mb-24"></div>
 
     <!-- Education Section -->
-    <section class="grid grid-cols-12 gap-6 md:gap-8 mb-32 [&>*]:min-w-0">
+    <section id="education" class="scroll-mt-24 grid grid-cols-12 gap-6 md:gap-8 mb-32 [&>*]:min-w-0">
       <div class="col-span-12 md:col-span-4 mb-8 md:mb-0">
         <h2 class="text-[2rem] font-black tracking-tighter uppercase mb-8">
           Education
@@ -337,7 +384,7 @@ const skills: { group: string; items: string[] }[] = [
         >
           <div>
             <h3 class="text-[1.25rem] font-bold">
-              MSc. in Multimedia Computing
+              MSc. in Multimedia Informatics
             </h3>
             <p class="text-on-surface/60 text-sm mt-1">
               Middle East Technical University / Machine Learning, Signal

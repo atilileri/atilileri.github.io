@@ -97,6 +97,9 @@ try {
   check("the job entries carry no tag rows", (await page.locator("#cv .flex-wrap.gap-2.mt-2").count()) === 0);
   check("the skills print as text, one line per group", text.includes("Languages: C, C++, Python"));
   check("the skill tags are screen only", !(await page.locator("#cv-skills span").first().isVisible()));
+  check("the skill cloud beside the jobs is screen only", !(await page.locator("#cv-skill-cloud").isVisible()));
+  check("the skills print on paper", await page.locator("#cv-skills").isVisible());
+  check("the MSc is in the timeline", text.includes("MSc. in Multimedia Informatics / Middle East Technical University"));
 
   await page.pdf({ path: pdfPath, format: "A4", printBackground: true });
   const pdf = fs.readFileSync(pdfPath, "latin1");
