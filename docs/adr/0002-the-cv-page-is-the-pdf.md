@@ -16,9 +16,16 @@ read a two-column PDF in the wrong order and interleave a section heading with a
 section's content. It **hides the thesis infographic**, because a parser reads no picture
 and that one cost most of a page. It **prints the two oldest roles as a single line each**,
 keeping the employer and the dates so no gap appears in the record, and it prints the
-awards as one line rather than a column. It leaves the **Technical Stack** section out
-altogether: those keywords already appear inside the job entries and their tag rows, so on
-paper the section only repeats itself. The document is held at **three A4 pages**.
+awards and the certifications as one line each rather than a column. The document is held
+at **three A4 pages**.
+
+Job entries are **short bullets**, and the CV has **one skills cloud** instead of a tag row
+under every job. A parser maps a "Skills" section straight into its skills field, while a
+row of tags under each job reads as noise and repeats the same words seven times. On
+screen the cloud is a set of tags per group; on paper each group prints as one
+comma-separated line (`Languages: C, C++, Python, …`), because a parser may run adjacent
+tag boxes together into one word. Both come from the one `skills` list at the top of the
+page, so they cannot disagree.
 
 A block that the paper does not want carries `data-screen-only`. The rule that hides those
 blocks is written **after** the one-column rule, because the two selectors carry equal
