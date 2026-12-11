@@ -56,7 +56,7 @@ The docent skill (`.agents/skills/docent/`) writes the Dutch collections.
 │   │   ├── cv.astro         # CV/Resume page
 │   │   ├── now.astro        # /now page
 │   │   ├── blog/            # Blog index + posts
-│   │   ├── garden/          # Digital garden
+│   │   ├── garden-old/      # Digital garden v1 (/garden/ is the Quartz site, repo atilileri/garden)
 │   │   ├── decks/           # asml-ai/ talk, showcase-for-asml/
 │   │   ├── nederlands/      # Dutch-learning journey
 │   │   ├── 20261209/        # Hidden birthday games (noindex, not in sitemap)
