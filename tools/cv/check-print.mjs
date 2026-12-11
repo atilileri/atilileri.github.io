@@ -87,6 +87,8 @@ try {
   check("the email is printed", text.includes("atil@live.it"));
   check("the LinkedIn address is printed", text.includes("linkedin.com/in/atililerialkan"));
   check("the summary is printed", (await page.locator("#cv-summary").innerText()).length > 100);
+  check("the recent projects are printed", (await page.locator("#cv-projects li").count()) >= 3 && (await page.locator("#cv-projects").isVisible()));
+  check("the motivation is printed", (await page.locator("#cv-motivation").innerText()).length > 100);
   check("the languages line is printed", text.includes("Dutch"));
   check(
     "the oldest roles print as one line",
@@ -94,8 +96,9 @@ try {
   );
   check("the awards print as one line", text.includes("02:01:22 (2025)"));
   check("the certifications print as one line", text.includes("Green Hills (2014)"));
+  check("the publications print as one line", text.includes("zenodo.3841039 (2020)"));
   check("the job entries carry no tag rows", (await page.locator("#cv .flex-wrap.gap-2.mt-2").count()) === 0);
-  check("the skills print as text, one line per group", text.includes("Languages: C, C++, Python"));
+  check("the skills print as text", text.includes("Languages: C, C++, Python"));
   check("the skill tags are screen only", !(await page.locator("#cv-skills span").first().isVisible()));
   check("the skill cloud beside the jobs is screen only", !(await page.locator("#cv-skill-cloud").isVisible()));
   check("the skills print on paper", await page.locator("#cv-skills").isVisible());
