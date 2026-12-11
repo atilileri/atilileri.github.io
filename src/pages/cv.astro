@@ -6,7 +6,45 @@ import { contact } from "../data/contact";
 // for a recruiter and for the parser that reads the PDF first. See
 // docs/adr/0002-the-cv-page-is-the-pdf.md.
 const summary =
-  "Software design engineer with over a decade in safety-critical systems — avionics, medical imaging and semiconductor lithography. At ASML since 2022, leading AI-assisted engineering and speaking on AI across the company, while owning TWINSCAN lithography software features end to end in C, C++, Python and Julia. Earlier, led teams and architected products: a model-based design suite, and a neural-network system for early breast-cancer detection. MSc in multimedia computing, with published work on deep learning for speech signals.";
+  "Software design engineer with over a decade in safety-critical systems: five aerospace and defense programs and two healthcare programs, across every life-cycle phase under DO-178C, and now semiconductor lithography. At ASML since 2022, leading AI-assisted engineering and speaking on AI across the company, while owning TWINSCAN lithography software features end to end in C, C++, Python and Julia. Earlier, led teams and architected products: a model-based design suite, and a neural-network system for early breast-cancer detection. MSc in multimedia computing, with published work on deep learning for speech signals.";
+
+// One skills cloud for the whole CV. The screen shows it as tags; the printed
+// sheet prints each group as one comma-separated line, which a parser maps to
+// its skills field. See docs/adr/0002-the-cv-page-is-the-pdf.md.
+const skills: { group: string; items: string[] }[] = [
+  {
+    group: "AI & Machine Learning",
+    items: ["AI-Assisted Engineering", "LLM Coding Agents", "Deep Learning", "Neural Networks", "TensorFlow", "Keras", "Signal Processing"],
+  },
+  {
+    group: "Languages",
+    items: ["C", "C++", "Python", "Julia", "C#", "Java", "Assembly", "JavaScript", "PHP"],
+  },
+  {
+    group: "Safety-Critical & Avionics",
+    items: ["DO-178C", "DO-330", "DO-331", "DO-332", "DO-297", "ARINC 429", "ARINC 653", "ARINC 661", "MIL-STD-1553", "AADL", "SysML", "FACE"],
+  },
+  {
+    group: "Embedded",
+    items: ["BSP & IO Drivers", "Bootloaders", "U-Boot", "RTOS", "Green Hills INTEGRITY", "Integrity tuMP", "AdaMULTI", "I2C", "Serial RS-232", "Ethernet", "Flash", "NVRAM", "OpenGL"],
+  },
+  {
+    group: "Delivery & Tools",
+    items: ["Git", "GitHub", "CI/CD", "Bazel", "Docker", "Jenkins", "Robot Framework", "CMake", "ClearCase", "ClearQuest", "SVN", "Jira", "Confluence", "Crucible", "IBM DOORS", "IBM Rhapsody", "Enterprise Architect", "TeamCenter", "SAP"],
+  },
+  {
+    group: "UI & Web",
+    items: ["Qt", "VAPS XT", "SCADE Suite", ".NET Framework", ".NET Core", "JavaServer Faces", "HTML", "CSS", "Node.js", "Vue.js", "React"],
+  },
+  {
+    group: "Data",
+    items: ["MySQL", "OracleDB", "MS SQL", "MongoDB", "XML", "JSON"],
+  },
+  {
+    group: "Methods",
+    items: ["Agile", "Scrum", "Waterfall", "V-Model", "Model-Based Design"],
+  },
+];
 ---
 
 <BaseLayout title="Curriculum Vitae" currentPath="/cv/">
@@ -94,10 +132,9 @@ const summary =
           data-screen-only
           class="text-[0.75rem] uppercase tracking-[0.1em] text-on-surface/40 leading-relaxed max-w-[250px]"
         >
-          Specializing in safety-critical systems, avionics and embedded
-          software architectures. <br /><br /> Actively learning and applying <strong
-            >Artificial Intelligence</strong
-          > across personal and professional projects.
+          Applying <strong>AI-assisted engineering</strong> with LLM coding agents
+          to safety-critical software. <br /><br /> Over a decade in avionics,
+          embedded, medical and lithography software.
         </p>
       </div>
 
@@ -130,48 +167,6 @@ const summary =
           <p class="text-on-surface/70 leading-relaxed max-w-2xl text-sm italic">
             More details will be furnished upon request.
           </p>
-          <div class="flex flex-wrap gap-2 mt-2">
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >AI-Assisted Engineering</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >LLM Agents</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >C</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >C++</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Python</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Julia</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Robot Framework</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Bazel</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >CI/CD</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >DUV Exposure</span
-            >
-          </div>
         </div>
 
         <!-- Job 2 -->
@@ -186,49 +181,12 @@ const summary =
               >11.2021 — 06.2022</span
             >
           </div>
-          <p class="text-on-surface/70 leading-relaxed max-w-2xl text-sm">
-            Led a cross-functional team in the research and development of <strong
-              >MIDAS</strong
-            >, an early diagnosis and tracking system for breast cancer,
-            developed in collaboration with Hacettepe University Hospital.
-            Engineered a <strong>multi-stage neural network classifier</strong> to
-            detect malignant sections in mammogram images, effectively handling <strong
-              >multi-view</strong
-            >, <strong>multi-class</strong>, and <strong
-              >imbalanced datasets</strong
-            >. Designed and deployed a <strong
-              >containerized, remote-execution architecture</strong
-            > maximizing <strong>multi-GPU Unix workstations</strong> for intensive
-            model training. Also managed the maintenance of mission-critical firmware
-            for the <strong>Mobile Digital XRAY System (MXRAY)</strong> project on
-            behalf of Aselsan.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-2">
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Python</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Deep Learning</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Neural Networks</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >TensorFlow</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Keras</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Docker</span
-            >
-          </div>
+          <ul class="list-disc pl-5 text-on-surface/70 leading-relaxed max-w-2xl text-sm flex flex-col gap-1">
+            <li>Led <strong>MIDAS</strong>, a TÜBİTAK-funded R&D project with Hacettepe University Hospital for early detection of breast cancer in mammograms.</li>
+            <li>Built a multi-stage (abnormality + BI-RADS) <strong>neural-network classifier</strong> on a multi-view, multi-class, imbalanced dataset.</li>
+            <li>Set up <strong>Dockerized</strong> remote training on multi-GPU Unix workstations.</li>
+            <li>Maintained the MXRAY mobile digital X-ray firmware for Aselsan.</li>
+          </ul>
         </div>
 
         <!-- Job 3 -->
@@ -243,52 +201,13 @@ const summary =
               >03.2019 — 11.2021</span
             >
           </div>
-          <p class="text-on-surface/70 leading-relaxed max-w-2xl text-sm">
-            Directed the <strong>IMODE</strong> (Integrated Model-Based Design Environment)
-            product lifecycle, a proprietary <strong
-              >model-based design suite</strong
-            > competing with <strong>VAPS</strong> and <strong>SCADE</strong>.
-            Managed the development of critical modules including the <strong
-              >ARINC 661 Toolkit</strong
-            >, <strong>AADL Architecture Design Toolkit</strong>, and <strong
-              >DO-178C Tool Qualification Kits</strong
-            >. Engineered core system components using <strong>C++</strong> and <strong
-              >Qt Framework</strong
-            >, developing a multilingual <strong>code generator</strong> and orchestrating
-            <strong>GUI model designs</strong> for the Advanced Jet Trainer. Served
-            as <strong>Scrum Master</strong> and Co-instructor for the Model-Based
-            Design course at Yildiz Technical University.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-2">
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >C++</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Qt Framework</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >System Architecture</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >DO-330</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Code Generation</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >ARINC 661</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Agile</span
-            >
-          </div>
+          <ul class="list-disc pl-5 text-on-surface/70 leading-relaxed max-w-2xl text-sm flex flex-col gap-1">
+            <li>Directed the <strong>IMODE</strong> project, an in-house model-based design suite competing with VAPS XT and SCADE Suite, while developing its core modules; senior SDE from 03.2019, team lead from 01.2020.</li>
+            <li>Led the <strong>ARINC 661</strong> toolkit, the <strong>AADL</strong> architecture design toolkit, the <strong>DO-330</strong> tool qualification kit and the SDK.</li>
+            <li>Built a template-based C/C++/Python <strong>code generator</strong>, project and model management, and public-key license management in <strong>C++</strong> with <strong>Qt</strong>.</li>
+            <li>Designed pilot-vehicle interface (PVI) models for the Advanced Jet Trainer and Light Attack Aircraft.</li>
+            <li>Scrum Master and sprint planning; co-instructor for Model-Based Design in Yıldız Technical University's avionics master's programme.</li>
+          </ul>
         </div>
 
         <!-- Job 4 -->
@@ -303,47 +222,10 @@ const summary =
               >08.2017 — 03.2019</span
             >
           </div>
-          <p class="text-on-surface/70 leading-relaxed max-w-2xl text-sm">
-            Developed <strong>Operational Flight Program (OFP)</strong> software for
-            the New Generation Trainer Aircraft. Produced <strong
-              >safety-critical system requirements</strong
-            > and <strong>C++</strong> source code utilizing <strong
-              >IBM Rational Rhapsody</strong
-            >. Key engineering contributions included the design and
-            implementation of the <strong
-              >Identification Friend or Foe (IFF) Transponder</strong
-            >, <strong>Cockpit Voice Recorder (CVR)</strong>, and <strong
-              >Flight Data Recorder (FDR)</strong
-            > modules. Orchestrated the initial development of advanced radar display
-            pages utilizing <strong>VAPS</strong> and actively participated in rigorous
-            <strong>software verification</strong> processes.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-2">
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >C++</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Embedded Software</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Avionics</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >RTOS</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >IBM Rational Rhapsody</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >DO-178C</span
-            >
-          </div>
+          <ul class="list-disc pl-5 text-on-surface/70 leading-relaxed max-w-2xl text-sm flex flex-col gap-1">
+            <li>Developed <strong>OFP</strong> software for the New Generation Trainer Aircraft in <strong>C++</strong> with IBM Rhapsody: the IFF transponder and the cockpit voice and flight data recorder (CVR/FDR) modules.</li>
+            <li>Built the first radar display pages in <strong>VAPS XT</strong>, and supported verification.</li>
+          </ul>
         </div>
 
         <!-- Job 5 -->
@@ -358,45 +240,10 @@ const summary =
               >08.2016 — 08.2017</span
             >
           </div>
-          <p class="text-on-surface/70 leading-relaxed max-w-2xl text-sm">
-            Built low-level <strong>Line Replaceable Unit (LRU) firmware</strong
-            > for the New Generation Trainer Aircraft. Developed robust <strong
-              >Bootloader</strong
-            > applications and <strong>I2C device drivers</strong> in <strong
-              >C</strong
-            > for the <strong>Symbol Generator (SG)</strong> and <strong
-              >Rudder Assistant System (RAS)</strong
-            > hardware. For the Avionics Modernization of Military Transport Aircraft,
-            engineered an <strong>ARINC 429</strong> data simulator tool in <strong
-              >C# (.NET Framework)</strong
-            > to streamline <strong>verification environments</strong>.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-2">
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >C</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >C#</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >.NET Framework</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Bootloader</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >I2C</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >ARINC 429</span
-            >
-          </div>
+          <ul class="list-disc pl-5 text-on-surface/70 leading-relaxed max-w-2xl text-sm flex flex-col gap-1">
+            <li>Wrote the <strong>bootloader</strong> and <strong>I2C drivers</strong> in C for the trainer aircraft's Symbol Generator and Rudder Assistant System LRUs.</li>
+            <li>Built an <strong>ARINC 429</strong> data simulator in C#/.NET for the transport-aircraft avionics modernization's verification environment.</li>
+          </ul>
         </div>
 
         <!-- Job 6 -->
@@ -411,47 +258,10 @@ const summary =
               >08.2014 — 08.2016</span
             >
           </div>
-          <p class="text-on-surface/70 leading-relaxed max-w-2xl text-sm">
-            Established firmware requirements via <strong
-              >IBM Rational DOORS</strong
-            > for critical <strong>Line Replaceable Units (LRUs)</strong> on the New
-            Generation Trainer Aircraft. Separately, for a MALE-class Unmanned Aerial
-            Vehicle project, authored primary lifecycle documentation and implemented
-            <strong>C/Assembly</strong> source code for <strong
-              >Board Support Packages (BSPs)</strong
-            > and <strong>IO Drivers</strong>. This included the primary <strong
-              >Bootloader</strong
-            > for configuring the <strong>Minimum Processing Environment</strong
-            >, <strong>Dataloader</strong> modules, and robust <strong
-              >device drivers</strong
-            > for <strong>Ethernet, Serial, Flash, and NVRAM</strong> hardware.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-2">
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >C</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Assembly</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Embedded Software</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >BSP & IO Drivers</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >DO-178C</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >DOORS</span
-            >
-          </div>
+          <ul class="list-disc pl-5 text-on-surface/70 leading-relaxed max-w-2xl text-sm flex flex-col gap-1">
+            <li>Wrote LRU firmware requirements in <strong>DOORS</strong> for the trainer aircraft (ICS, MFD, KDU/CDU).</li>
+            <li>Wrote the bootloader, dataloader and <strong>BSP & IO drivers</strong> (Ethernet, serial, flash, NVRAM) in C and Assembly for a MALE-class UAV, with plans and standards under DO-178C.</li>
+          </ul>
         </div>
 
         <!-- Job 7 -->
@@ -466,140 +276,52 @@ const summary =
               >06.2013 — 08.2014</span
             >
           </div>
-          <p class="text-on-surface/70 leading-relaxed max-w-2xl text-sm">
-            Contributed to the development, maintenance, and technical support
-            of the Directorate General of Civil Aviation (DGCA) Information
-            Administration System using <strong>JavaServer Faces (JSF)</strong>.
-            Additionally, engaged in an R&D initiative to build a comprehensive <strong
-              >Business Intelligence Application</strong
-            > utilizing a diversified technology stack including <strong
-              >PHP, Java, and JavaScript</strong
-            > across multiple database management systems.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-2">
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >Java</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >PHP</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >JavaScript</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >OracleDB</span
-            >
-            <span
-              class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold"
-              >MySQL</span
-            >
-          </div>
+          <ul class="list-disc pl-5 text-on-surface/70 leading-relaxed max-w-2xl text-sm flex flex-col gap-1">
+            <li>Developed and supported the civil-aviation authority's (DGCA) information system in JavaServer Faces.</li>
+            <li>Built a business-intelligence R&D application in PHP, Java and JavaScript on Oracle, MySQL and MS SQL.</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <div class="h-px w-full bg-on-surface/10 mb-24"></div>
 
-    <!-- Skills Section. Screen only — see docs/adr/0002. -->
+    <!-- Skills: one cloud for the whole CV. Tags on screen, one comma-separated
+         line per group on paper. See docs/adr/0002. -->
     <section
-      data-screen-only
+      id="cv-skills"
       class="grid grid-cols-12 gap-6 md:gap-8 mb-32 [&>*]:min-w-0"
     >
       <div class="col-span-12 md:col-span-4 mb-8 md:mb-0">
         <h2 class="text-[2rem] font-black tracking-tighter uppercase mb-8">
-          Technical Stack
+          Skills
         </h2>
       </div>
 
-      <div
-        class="col-span-12 md:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-12 text-sm"
-      >
-        <div>
-          <h4
-            class="text-[0.75rem] uppercase tracking-[0.2em] font-black mb-6 text-primary"
-          >
-            Core Engineering
-          </h4>
-          <ul class="flex flex-col gap-3">
-            <li
-              class="flex justify-between items-center font-medium border-b border-on-surface/5 pb-2 hover:text-primary transition-colors"
-            >
-              <span>Safety Critical Systems</span>
-              <span class="text-[0.75rem] font-black opacity-30">01</span>
-            </li>
-            <li
-              class="flex justify-between items-center font-medium border-b border-on-surface/5 pb-2 hover:text-primary transition-colors"
-            >
-              <span>Avionics Architecture</span>
-              <span class="text-[0.75rem] font-black opacity-30">02</span>
-            </li>
-            <li
-              class="flex justify-between items-center font-medium border-b border-on-surface/5 pb-2 hover:text-primary transition-colors"
-            >
-              <span>Embedded Software (BSP/IO)</span>
-              <span class="text-[0.75rem] font-black opacity-30">03</span>
-            </li>
-            <li
-              class="flex justify-between items-center font-medium border-b border-on-surface/5 pb-2 hover:text-primary transition-colors"
-            >
-              <span>Machine Learning & AI</span>
-              <span class="text-[0.75rem] font-black opacity-30">04</span>
-            </li>
-            <li
-              class="flex justify-between items-center font-medium border-b border-on-surface/5 pb-2 hover:text-primary transition-colors"
-            >
-              <span>Graphical User Interfaces</span>
-              <span class="text-[0.75rem] font-black opacity-30">05</span>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h4
-            class="text-[0.75rem] uppercase tracking-[0.2em] font-black mb-6 text-primary"
-          >
-            Standards & Ops
-          </h4>
-          <ul class="flex flex-col gap-3">
-            <li
-              class="flex justify-between items-center font-medium border-b border-on-surface/5 pb-2 hover:text-primary transition-colors"
-            >
-              <span>DO-178C / DO-330 / DO-331</span>
-              <span class="text-[0.75rem] font-black opacity-30">06</span>
-            </li>
-            <li
-              class="flex justify-between items-center font-medium border-b border-on-surface/5 pb-2 hover:text-primary transition-colors"
-            >
-              <span>ARINC 661 / 653 / 429</span>
-              <span class="text-[0.75rem] font-black opacity-30">07</span>
-            </li>
-            <li
-              class="flex justify-between items-center font-medium border-b border-on-surface/5 pb-2 hover:text-primary transition-colors"
-            >
-              <span>Docker & CI/CD Tooling</span>
-              <span class="text-[0.75rem] font-black opacity-30">08</span>
-            </li>
-            <li
-              class="flex justify-between items-center font-medium border-b border-on-surface/5 pb-2 hover:text-primary transition-colors"
-            >
-              <span>Agile / SCRUM / V-Model</span>
-              <span class="text-[0.75rem] font-black opacity-30">09</span>
-            </li>
-            <li
-              class="flex justify-between items-center font-medium border-b border-on-surface/5 pb-2 hover:text-primary transition-colors"
-            >
-              <span>IBM Rhapsody / DOORS</span>
-              <span class="text-[0.75rem] font-black opacity-30">10</span>
-            </li>
-          </ul>
-        </div>
+      <div class="col-span-12 md:col-span-8 flex flex-col gap-8 print:gap-1 text-sm">
+        {
+          skills.map(({ group, items }) => (
+            <div>
+              <h4 class="print:hidden text-[0.75rem] uppercase tracking-[0.2em] font-black mb-3 text-primary">
+                {group}
+              </h4>
+              <div class="print:hidden flex flex-wrap gap-2">
+                {items.map((item) => (
+                  <span class="text-[0.65rem] border border-on-surface/10 px-2 py-1 uppercase tracking-wider font-bold">
+                    {item}
+                  </span>
+                ))}
+              </div>
+              <p class="hidden print:block text-sm">
+                <strong>{group}:</strong> {items.join(", ")}
+              </p>
+            </div>
+          ))
+        }
       </div>
     </section>
 
-    <div data-screen-only class="h-px w-full bg-on-surface/10 mb-24"></div>
+    <div class="h-px w-full bg-on-surface/10 mb-24"></div>
 
     <!-- Education Section -->
     <section class="grid grid-cols-12 gap-6 md:gap-8 mb-32 [&>*]:min-w-0">
@@ -694,10 +416,16 @@ const summary =
             Awards
           </h4>
           <p class="hidden print:block text-sm">
+            Turkish National American Football Team Player ·
             National American Football League Champion (2010, 2011, 2016) ·
             Eindhoven Marathon 20K, 02:01:22 (2025)
           </p>
           <ul class="print:hidden flex flex-col gap-3">
+            <li
+              class="flex justify-between items-center font-medium border-b border-on-surface/5 pb-2"
+            >
+              <span>Turkish National American Football Team Player</span>
+            </li>
             <li
               class="flex justify-between items-center font-medium border-b border-on-surface/5 pb-2"
             >
@@ -760,7 +488,13 @@ const summary =
           >
             Certifications & Scores
           </h4>
-          <ul class="flex flex-col gap-3">
+          <p class="hidden print:block text-sm">
+            Deep Learning Fundamentals (2017) · ALES: 83, equiv. min. GRE: 157
+            (2016) · YDS: 95, equiv. TOEFL-IBT: 114 (2016) · DO-178C Short
+            Courses (2015) · Using DOORS for Requirement Mgmt. (2015) · Integrity
+            BSP & IO Drivers, Green Hills (2014)
+          </p>
+          <ul class="print:hidden flex flex-col gap-3">
             <li
               class="flex justify-between items-center font-medium border-b border-on-surface/5 pb-2"
             >
@@ -790,6 +524,12 @@ const summary =
             >
               <span>Using DOORS for Requirement Mgmt.</span>
               <span class="text-[0.75rem] font-black opacity-40">2015</span>
+            </li>
+            <li
+              class="flex justify-between items-center font-medium border-b border-on-surface/5 pb-2"
+            >
+              <span>Integrity BSP & IO Drivers (Green Hills)</span>
+              <span class="text-[0.75rem] font-black opacity-40">2014</span>
             </li>
           </ul>
         </div>
@@ -943,7 +683,7 @@ const summary =
 
       /* The two oldest roles keep their title and dates, and drop the rest. */
       #cv [data-compact-in-print] > p,
-      #cv [data-compact-in-print] > div:last-child {
+      #cv [data-compact-in-print] > ul {
         display: none !important;
       }
 

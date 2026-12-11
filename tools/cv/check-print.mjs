@@ -90,10 +90,13 @@ try {
   check("the languages line is printed", text.includes("Dutch"));
   check(
     "the oldest roles print as one line",
-    !(await page.locator("[data-compact-in-print] > p").first().isVisible()),
+    !(await page.locator("[data-compact-in-print] > ul").first().isVisible()),
   );
   check("the awards print as one line", text.includes("02:01:22 (2025)"));
-  check("the technical stack is screen only", !text.includes("TECHNICAL STACK"));
+  check("the certifications print as one line", text.includes("Green Hills (2014)"));
+  check("the job entries carry no tag rows", (await page.locator("#cv .flex-wrap.gap-2.mt-2").count()) === 0);
+  check("the skills print as text, one line per group", text.includes("Languages: C, C++, Python"));
+  check("the skill tags are screen only", !(await page.locator("#cv-skills span").first().isVisible()));
 
   await page.pdf({ path: pdfPath, format: "A4", printBackground: true });
   const pdf = fs.readFileSync(pdfPath, "latin1");
