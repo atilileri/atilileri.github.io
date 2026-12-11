@@ -458,7 +458,9 @@ const skills: { group: string; items: string[] }[] = [
               <li>Built and published <strong>BreathBase</strong>: over 5,000 breaths from 20 speakers in 5 postures, recorded with 4 microphones.</li>
               <li>Reached <strong>87% speaker accuracy</strong> among 20 speakers and <strong>98% posture accuracy</strong> over 3 postures (87% over 5), ahead of SVM, LSTM and kNN-DTW baselines.</li>
             </ul>
-            <p class="text-on-surface/60 text-[0.75rem] mt-3">
+            <!-- Screen only: on paper the title above is the PDF link, and
+                 Publications lists both identifiers. -->
+            <p data-screen-only class="text-on-surface/60 text-[0.75rem] mt-3">
               <a class="hover:text-primary transition-colors" href="/thesis/ilerialkan-msc-thesis-2019.pdf">Thesis (PDF)</a>
               · <a class="hover:text-primary transition-colors" href="https://arxiv.org/abs/2005.12230">arXiv:2005.12230</a>
               · <a class="hover:text-primary transition-colors" href="https://doi.org/10.5281/zenodo.3841039">BreathBase dataset</a>
@@ -827,7 +829,7 @@ const skills: { group: string; items: string[] }[] = [
       }
 
       #cv h4 {
-        margin-bottom: 0.5rem !important;
+        margin-bottom: 0.2rem !important;
       }
 
       #cv .gap-16 {
@@ -865,6 +867,11 @@ const skills: { group: string; items: string[] }[] = [
       #cv section > div > div,
       #cv li {
         break-inside: avoid;
+      }
+      /* A section heading never ends a page alone: it stays with the first
+         block that follows it. */
+      #cv section > div:first-child {
+        break-after: avoid;
       }
     }
   </style>
