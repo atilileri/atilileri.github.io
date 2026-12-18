@@ -5,7 +5,8 @@ lastUpdated: 2026-08-12
 status: "evergreen"
 kind: "deck"
 tags: ["Presentation", "AI", "Astro", "Reveal"]
-link: "/decks/asml-ai/"
+link: "/asml-ai/"
+github: "https://github.com/atilileri/asml-ai"
 featured: true
 order: 1
 ---

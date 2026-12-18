@@ -11,10 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "test:deck": "playwright test --project=chromium",
-    "test:deck:goldens": "playwright test --project=chromium --update-snapshots",
-    "test:smoke": "playwright test --project=bday26",
-    "test": "node --test .agents/skills/docent/scripts/*.test.mjs src/lib/bday26/*.test.ts"
+    "test": "node --test .agents/skills/docent/scripts/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.0",
@@ -23,14 +20,11 @@
     "@tailwindcss/vite": "^4.0.0",
     "astro": "^6.1.5",
     "js-yaml": "^4.1.0",
-    "reveal.js": "^5.2.1",
     "sharp": "^0.33.0",
-    "smplr": "1.2.0",
     "tailwindcss": "^4.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
-    "@playwright/test": "^1.61.1",
     "playwright": "^1.61.1",
     "typescript": "^5.9.3"
   }

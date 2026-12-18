@@ -2,6 +2,8 @@
 
 Personal website and digital garden of Atıl İlerialkan, built with [Astro](https://astro.build). Deployed to [GitHub Pages](https://atilileri.github.io).
 
+Other repos serve paths on the same domain: [garden](https://github.com/atilileri/garden) (`/garden/`), [asml-ai](https://github.com/atilileri/asml-ai) (`/asml-ai/`, the ASML AI deck) and [20261209](https://github.com/atilileri/20261209) (`/20261209/`, the hidden birthday games). Keep those paths free here: a page this site builds at one of them would collide with that repo's site.
+
 ## Architecture
 
 ### Core Framework
@@ -11,7 +13,7 @@ Personal website and digital garden of Atıl İlerialkan, built with [Astro](htt
 
 ### Styling
 - **[Tailwind CSS 4.0](https://tailwindcss.com)** - Utility-first CSS via Vite plugin (`@tailwindcss/vite`)
-- Custom CSS where utilities don't reach: `src/styles/global.css`, `src/styles/bday26.css`, and a `theme-asml.css` per deck under `src/pages/decks/`
+- Custom CSS where utilities don't reach: `src/styles/global.css`
 
 ### Content System
 Astro Content Collections with Zod schema validation, defined in `src/content.config.ts`:
@@ -29,11 +31,9 @@ The docent skill (`.agents/skills/docent/`) writes the Dutch collections.
 
 ### Integrations
 - `@astrojs/mdx` - MDX support for JSX components in markdown
-- `@astrojs/sitemap` - Automatic sitemap generation (skips the hidden `/20261209/` pages)
+- `@astrojs/sitemap` - Automatic sitemap generation
 - `@astrojs/rss` - RSS feed generation from the blog collection
 - `sharp` - Image optimization
-- `reveal.js` - Slide decks under `/decks/`
-- `smplr` - Piano samples for the bday26 games
 - `js-yaml` - Reads the YAML in `docs/dutch/`
 
 ## Project Structure
@@ -41,36 +41,30 @@ The docent skill (`.agents/skills/docent/`) writes the Dutch collections.
 ```
 ├── src/
 │   ├── components/          # Footer, TopBar, PipelineVisualizer
-│   │   ├── bday26/          # Birthday games UI
-│   │   ├── deck/            # reveal.js deck components
 │   │   └── dutch/           # Dutch-learning UI
 │   ├── content/
 │   │   ├── blog/            # Posts (EN/TR pairs)
 │   │   ├── garden/          # Digital garden entries
 │   │   └── nederlands/      # lessons/, teksten/, sessions/ (written by docent)
 │   ├── content.config.ts    # Collection schemas (Zod)
-│   ├── layouts/             # BaseLayout, BdayLayout
-│   ├── lib/                 # asml-ai/, bday26/, dutch/ logic
+│   ├── layouts/             # BaseLayout
+│   ├── lib/                 # dutch/ logic
 │   ├── pages/               # File-based routing
 │   │   ├── index.astro      # Homepage
 │   │   ├── cv.astro         # CV/Resume page
 │   │   ├── now.astro        # /now page
 │   │   ├── blog/            # Blog index + posts
 │   │   ├── garden-old/      # Digital garden v1 (/garden/ is the Quartz site, repo atilileri/garden)
-│   │   ├── decks/           # asml-ai/ talk, showcase-for-asml/
 │   │   ├── nederlands/      # Dutch-learning journey
-│   │   ├── 20261209/        # Hidden birthday games (noindex, not in sitemap)
 │   │   └── rss.xml.js       # RSS feed endpoint
-│   └── styles/              # global.css, bday26.css
-├── public/                  # Static assets (images, fonts, 20261209/ media)
-├── docs/                    # adr/, agents/, per-context docs + GLOSSARY (asml-ai, bday26, dutch, site), research/, user-research/
-├── tests/                   # Playwright: asml-ai/ (deck goldens), bday26/ (smoke)
+│   └── styles/              # global.css
+├── public/                  # Static assets (images; decks/asml-ai/ redirects old deck links)
+├── docs/                    # adr/, agents/, per-context docs + GLOSSARY (dutch, site), research/
 ├── tools/                   # cv/ print check, media/ offline transcribe and OCR helpers
 ├── .agents/skills/docent/   # Repo skill (linked from .claude/skills/)
 ├── AGENTS.md, CLAUDE.md     # Agent instructions
 ├── GLOSSARY-MAP.md          # Index of the per-context glossaries
 ├── astro.config.mjs         # Site config + integrations
-├── playwright.config.ts     # Builds, previews on :4331, runs the browser tests
 └── dist/                    # Build output (gitignored)
 ```
 
@@ -88,10 +82,7 @@ npm run dev                # Dev server at localhost:4321
 npm run build              # Production build to ./dist/
 npm run preview            # Preview production build locally
 npm run check              # astro check (types and diagnostics)
-npm test                   # node:test for docent scripts and bday26 logic
-npm run test:deck          # Playwright screenshot goldens for the asml-ai deck
-npm run test:deck:goldens  # Update those goldens
-npm run test:smoke         # Playwright smoke tests for the bday26 games
+npm test                   # node:test for the docent scripts
 ```
 
 ### Configuration
@@ -101,7 +92,7 @@ export default defineConfig({
   site: "https://atilileri.github.io",
   integrations: [
     mdx(),
-    sitemap({ filter: (page) => !page.includes("/20261209/") }),
+    sitemap(),
   ],
   vite: {
     plugins: [tailwindcss()],
@@ -123,7 +114,7 @@ The site builds to `./dist/` and deploys automatically on every push.
 
 ## Dependencies
 
-See `package.json`. Runtime: `astro`, `@astrojs/mdx`, `@astrojs/rss`, `@astrojs/sitemap`, `tailwindcss`, `@tailwindcss/vite`, `sharp`, `reveal.js`, `smplr`, `js-yaml`. Dev: `typescript`, `@astrojs/check`, `@playwright/test`, `playwright`.
+See `package.json`. Runtime: `astro`, `@astrojs/mdx`, `@astrojs/rss`, `@astrojs/sitemap`, `tailwindcss`, `@tailwindcss/vite`, `sharp`, `js-yaml`. Dev: `typescript`, `@astrojs/check`, `playwright` (the CV print check in `tools/cv/`).
 
 All dependencies are ESM-only (`"type": "module"`).
 
