@@ -30,12 +30,11 @@ Multi-context repo (presence of `GLOSSARY-MAP.md` at the root) — **this repo**
 ├── GLOSSARY-MAP.md                    ← the index; read it first
 ├── docs/
 │   ├── adr/                           ← system-wide decisions
-│   ├── asml-ai/
+│   ├── dutch/
 │   │   ├── GLOSSARY.md                ← context-specific glossary
 │   │   └── adr/                       ← context-specific decisions
-│   └── dutch/
-│       ├── GLOSSARY.md
-│       └── adr/
+│   └── site/
+│       └── GLOSSARY.md
 └── src/
 ```
 
