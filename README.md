@@ -110,7 +110,7 @@ export default defineConfig({
 - Deploy: `actions/deploy-pages@v4`
 - Permissions: `pages: write`, `id-token: write`
 
-The site builds to `./dist/` and deploys automatically on every push.
+The site builds to `./dist/` and deploys automatically on every push to `main`, once the type check, the tests and the CV print check pass. Pull requests run the same checks without deploying.
 
 ## Dependencies
 

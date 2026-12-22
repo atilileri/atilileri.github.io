@@ -5,7 +5,7 @@
  * unnoticed. This renders the built CV in print mode and asserts the few
  * facts the printed PDF must carry. See docs/adr/0002-the-cv-page-is-the-pdf.md.
  *
- *   npm run build && node tools/cv/check-print.mjs
+ *   npm run build && npm run check:cv
  *
  * Pass --pdf <path> to keep the rendered file and read it yourself.
  */

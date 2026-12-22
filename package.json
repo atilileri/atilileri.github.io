@@ -11,6 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
+    "check:cv": "node tools/cv/check-print.mjs",
     "test": "node --test .agents/skills/docent/scripts/*.test.mjs"
   },
   "dependencies": {
