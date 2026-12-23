@@ -6,29 +6,30 @@ import { contact } from "../data/contact";
 // for a recruiter and for the parser that reads the PDF first. See
 // docs/adr/0002-the-cv-page-is-the-pdf.md.
 // The opening block is written as small HTML strings so it can carry bold
-// highlights and links; it is fixed text, not user input.
+// highlights and links; it is fixed text, not user input. The bold words
+// here and in the jobs were picked by hand; keep them few.
 const summary =
-  "Software engineer who ships <strong>safety-critical code</strong> and builds the <strong>AI workflows</strong> around it. Over a decade across <strong>five aerospace and defense programs</strong>, <strong>two healthcare programs</strong> and <strong>semiconductor lithography</strong>, through every life-cycle phase under <strong>DO-178C</strong>. At <strong>ASML</strong> since 2022, owning <strong>TWINSCAN</strong> software features end to end and leading <strong>AI-assisted engineering</strong>, with <strong>AI talks up to company-wide audiences</strong>. Former <strong>team lead and architect</strong>; MSc with <strong>published deep-learning research</strong>.";
+  "Software engineer who ships <strong>safety-critical</strong> code and builds the <strong>AI workflows</strong> around it. Over 13 years across five <strong>aerospace and defense</strong> programs (built under DO-178C through every life-cycle phase), two <strong>healthcare</strong> programs and <strong>semiconductor lithography</strong>. At ASML since 2022, in the Metrology Expose department: owning Metrology software features end to end for TWINSCAN XT machines, first in Image Align and now in Grid and Stage Position Measurement, and leading AI-assisted engineering, with <strong>AI talks</strong> up to company-wide audiences. Former <strong>team lead and architect</strong>; MSc with published deep-learning research.";
 
 // Side projects from the last year. Public repositories are linked; memex and
 // Devlin are private, so they are named without a link.
 const projects: { name: string; html: string }[] = [
   {
     name: "memex",
-    html: "a <strong>self-updating private knowledge base</strong>; scheduled pipelines turn coding sessions, notes, videos, podcasts and AI chats into a <strong>searchable wiki</strong>.",
+    html: "a self-updating private knowledge base; scheduled pipelines turn coding sessions, notes, videos, podcasts and AI chats into a searchable wiki.",
   },
   {
     name: "Agent tooling",
-    html: 'a curated <a class="text-primary hover:underline" href="https://github.com/atilileri/skills">skills library</a> for <strong>Claude Code</strong> and <strong>GitHub Copilot</strong>, and Devlin, an <strong>automated plan, build and review loop</strong> for existing repositories.',
+    html: 'a curated <a class="text-primary hover:underline" href="https://github.com/atilileri/skills">skills library</a> for <strong>Claude Code</strong> and <strong>GitHub Copilot</strong>, and Devlin, an automated plan, build and review loop for existing repositories.',
   },
   {
     name: "AI apps",
-    html: '<a class="text-primary hover:underline" href="https://github.com/atilileri/blogger">Blogger</a> (<strong>LangGraph</strong>: a link becomes a bilingual post, with <strong>human approval</strong> at every step), <a class="text-primary hover:underline" href="https://atilileri.github.io/nederlands/">Docent</a> (an <strong>agent that teaches Dutch</strong>), and the <strong>Flutter</strong> learning apps <a class="text-primary hover:underline" href="https://github.com/atilileri/glotist">Glotist</a> and <a class="text-primary hover:underline" href="https://github.com/atilileri/polyKart">PolyKart</a>.',
+    html: '<a class="text-primary hover:underline" href="https://github.com/atilileri/blogger">Blogger</a> (<strong>LangGraph</strong>: a link becomes a bilingual post, with human approval at every step), <a class="text-primary hover:underline" href="https://atilileri.github.io/nederlands/">Docent</a> (an agent that teaches Dutch), and the <strong>Flutter</strong> learning apps <a class="text-primary hover:underline" href="https://github.com/atilileri/glotist">Glotist</a> and <a class="text-primary hover:underline" href="https://github.com/atilileri/polyKart">PolyKart</a>.',
   },
 ];
 
 const motivation =
-  "I <strong>learn by building</strong> and move toward hard problems: flight software, then medical AI, then lithography. Now I bring <strong>AI agents into real engineering</strong> with the discipline safety-critical work taught me: <strong>verify on the real thing</strong>, <strong>keep a human at the gates that matter</strong>, and <strong>teach the team what works</strong>.";
+  "I learn by building and move toward hard problems: flight software, then medical AI, then lithography. Now I bring AI agents into real engineering with the discipline safety-critical work taught me: verify on the real thing, keep a human at the gates that matter, and teach the team what works.";
 
 // One skills cloud for the whole CV. The screen shows it as tags; the printed
 // sheet prints each group as one comma-separated line, which a parser maps to
@@ -40,7 +41,7 @@ const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "Lithography",
-    items: ["DUV Lithography", "TWINSCAN", "Scanner Software", "Image Alignment", "Metrology", "Calibration", "Machine Qualification", "Diagnostics"],
+    items: ["DUV Lithography", "TWINSCAN", "TWINSCAN XT", "ArF", "KrF", "i-line", "Immersion", "Scanner Software", "Metrology", "Overlay", "Focus", "Image Alignment", "Reticle Alignment", "TIS", "ILIAS", "PARIS", "SMASH", "Interferometers (IFM)", "Wafer Stage", "Stage Position Measurement", "Calibration", "Machine Qualification", "Diagnostics"],
   },
   {
     group: "Languages",
@@ -206,25 +207,30 @@ const skills: { group: string; items: string[] }[] = [
           <div
             class="flex justify-between items-baseline border-b border-on-surface/5 pb-4"
           >
-            <h3 class="text-[1.5rem] font-bold tracking-tight">
-              Software Design Engineer / ASML
-            </h3>
+            <div class="print:flex print:items-baseline print:gap-2">
+              <h3 class="text-[1.5rem] font-bold tracking-tight">
+                Software Design Engineer / ASML
+              </h3>
+              <p class="text-on-surface/50 text-sm mt-1 print:mt-0">Semiconductor Lithography</p>
+            </div>
             <span class="text-[1rem] font-black tabular-nums"
               >07.2022 — PRESENT</span
             >
           </div>
           <p class="text-on-surface/70 leading-relaxed max-w-2xl text-sm">
-            Own <strong>TWINSCAN XT</strong> software features end to end, from
-            architecture to production integration, in DUV image align, calibration
-            and metrology.
+            Own Metrology software features for TWINSCAN <strong>XT machines</strong> (DUV) end to
+            end, from architecture to production integration, in the <strong>Metrology
+            Expose</strong> department. Now in the <strong>Grid and Stage Position
+            Measurement</strong> group, on how accurately the machine knows and corrects
+            its stage positions; before that in <strong>Image Align</strong>, on aligning the
+            projected reticle image to the wafer stage.
           </p>
           <ul class="list-disc pl-5 text-on-surface/70 leading-relaxed max-w-2xl text-sm flex flex-col gap-1">
-            <li>Introduced <strong>AI-assisted engineering</strong> workflows with <strong>LLM coding agents</strong> for legacy-code analysis, testing, documentation and migration; gave <strong>AI talks up to company-wide audiences</strong>.</li>
-            <li>Modernized <strong>legacy calibration and metrology software</strong> and <strong>standardized its diagnostics</strong>.</li>
-            <li>Designed <strong>risk-based verification</strong> from unit tests to <strong>machine-level qualification</strong>, and tracked down flaky tests.</li>
-            <li>Led <strong>release engineering</strong> across service-pack baselines and helped move from ClearCase to <strong>GitHub</strong> with reusable <strong>CI/CD</strong>.</li>
-            <li><strong>Aligned architects, integration teams and suppliers</strong> on technical decisions.</li>
-            <li>Acted as <strong>interim Scrum Master</strong> when needed.</li>
+            <li>Introduced AI-assisted engineering workflows with <strong>LLM coding agents</strong> for legacy-code analysis, testing, documentation and migration; gave AI talks up to <strong>company-wide audiences</strong>.</li>
+            <li>Developed Calibration, Performance and Diagnostics Metrology Expose tests, <strong>Overlay</strong> Performance and <strong>Focus</strong> features in TWINSCAN machines. Worked on machines with TIS, ILIAS, SMASH and PARIS sensors and interferometers (IFMs).</li>
+            <li>Designed risk-based verification from unit tests to machine-level <strong>qualification</strong>, and tracked down flaky tests.</li>
+            <li>Led release engineering across service-pack baselines and helped move from <strong>ClearCase</strong> to GitHub with reusable CI/CD.</li>
+            <li>Acted as interim <strong>Scrum Master</strong> when needed.</li>
           </ul>
           <p class="text-on-surface/70 leading-relaxed max-w-2xl text-sm italic">
             More details will be furnished upon request.
@@ -236,17 +242,20 @@ const skills: { group: string; items: string[] }[] = [
           <div
             class="flex justify-between items-baseline border-b border-on-surface/5 pb-4"
           >
-            <h3 class="text-[1.5rem] font-bold tracking-tight">
-              MIDAS Team Lead & Architect / ICterra
-            </h3>
+            <div class="print:flex print:items-baseline print:gap-2">
+              <h3 class="text-[1.5rem] font-bold tracking-tight">
+                MIDAS Team Lead & Architect / ICterra
+              </h3>
+              <p class="text-on-surface/50 text-sm mt-1 print:mt-0">Medical AI, Healthcare</p>
+            </div>
             <span class="text-[1rem] font-black tabular-nums"
               >11.2021 — 06.2022</span
             >
           </div>
           <ul class="list-disc pl-5 text-on-surface/70 leading-relaxed max-w-2xl text-sm flex flex-col gap-1">
-            <li>Led <strong>MIDAS</strong>, a TÜBİTAK-funded R&D project with Hacettepe University Hospital for early detection of breast cancer in mammograms.</li>
-            <li>Built a multi-stage (abnormality + BI-RADS) <strong>neural-network classifier</strong> on a multi-view, multi-class, imbalanced dataset.</li>
-            <li>Set up <strong>Dockerized</strong> remote training on multi-GPU Unix workstations.</li>
+            <li>Led MIDAS, a TÜBİTAK-funded R&D project with Hacettepe University Hospital for <strong>early detection of breast cancer</strong> in mammograms.</li>
+            <li>Built a multi-stage (abnormality + BI-RADS) neural-network classifier on a multi-view, multi-class, imbalanced dataset.</li>
+            <li>Set up Dockerized remote training on <strong>multi-GPU</strong> Unix workstations.</li>
             <li>Maintained the MXRAY mobile digital X-ray firmware for Aselsan.</li>
           </ul>
         </div>
@@ -256,17 +265,20 @@ const skills: { group: string; items: string[] }[] = [
           <div
             class="flex justify-between items-baseline border-b border-on-surface/5 pb-4"
           >
-            <h3 class="text-[1.5rem] font-bold tracking-tight">
-              IMODE Team Lead & Senior SDE / Turkish Aerospace
-            </h3>
+            <div class="print:flex print:items-baseline print:gap-2">
+              <h3 class="text-[1.5rem] font-bold tracking-tight">
+                IMODE Team Lead & Senior SDE / Turkish Aerospace
+              </h3>
+              <p class="text-on-surface/50 text-sm mt-1 print:mt-0">Defense, Avionics</p>
+            </div>
             <span class="text-[1rem] font-black tabular-nums"
               >03.2019 — 11.2021</span
             >
           </div>
           <ul class="list-disc pl-5 text-on-surface/70 leading-relaxed max-w-2xl text-sm flex flex-col gap-1">
-            <li>Directed the <strong>IMODE</strong> project, an in-house model-based design suite competing with VAPS XT and SCADE Suite, while developing its core modules; senior SDE from 03.2019, team lead from 01.2020.</li>
-            <li>Led the <strong>ARINC 661</strong> toolkit, the <strong>AADL</strong> architecture design toolkit, the <strong>DO-330</strong> tool qualification kit and the SDK.</li>
-            <li>Built a template-based C/C++/Python <strong>code generator</strong>, project and model management, and public-key license management in <strong>C++</strong> with <strong>Qt</strong>.</li>
+            <li>Directed the IMODE project, an in-house model-based design suite competing with VAPS XT and SCADE Suite, while developing its core modules; senior SDE from 03.2019, team lead from 01.2020.</li>
+            <li>Led the ARINC 661 toolkit, the AADL architecture design toolkit, the DO-330 tool qualification kit and the SDK.</li>
+            <li>Built a template-based C/C++/Python <strong>code generator</strong>, project and model management, and public-key license management in C++ with Qt.</li>
             <li>Designed pilot-vehicle interface (PVI) models for the Advanced Jet Trainer and Light Attack Aircraft.</li>
             <li>Scrum Master and sprint planning; co-instructor for Model-Based Design in Yıldız Technical University's avionics master's programme.</li>
           </ul>
@@ -277,15 +289,18 @@ const skills: { group: string; items: string[] }[] = [
           <div
             class="flex justify-between items-baseline border-b border-on-surface/5 pb-4"
           >
-            <h3 class="text-[1.5rem] font-bold tracking-tight">
-              Software Design Engineer / Aselsan (via Turkish Aerospace)
-            </h3>
+            <div class="print:flex print:items-baseline print:gap-2">
+              <h3 class="text-[1.5rem] font-bold tracking-tight">
+                Software Design Engineer / Aselsan (via Turkish Aerospace)
+              </h3>
+              <p class="text-on-surface/50 text-sm mt-1 print:mt-0">Defense, Avionics</p>
+            </div>
             <span class="text-[1rem] font-black tabular-nums"
               >08.2017 — 03.2019</span
             >
           </div>
           <ul class="list-disc pl-5 text-on-surface/70 leading-relaxed max-w-2xl text-sm flex flex-col gap-1">
-            <li>Developed <strong>OFP</strong> software for the New Generation Trainer Aircraft in <strong>C++</strong> with IBM Rhapsody: the IFF transponder and the cockpit voice and flight data recorder (CVR/FDR) modules.</li>
+            <li>Developed <strong>OFP</strong> software for the New Generation Trainer Aircraft in C++ with <strong>IBM Rhapsody</strong>: the IFF transponder and the cockpit voice and flight data recorder (CVR/FDR) modules.</li>
             <li>Built the first radar display pages in <strong>VAPS XT</strong>, and supported verification.</li>
           </ul>
         </div>
@@ -317,15 +332,18 @@ const skills: { group: string; items: string[] }[] = [
           <div
             class="flex justify-between items-baseline border-b border-on-surface/5 pb-4"
           >
-            <h3 class="text-[1.5rem] font-bold tracking-tight">
-              Software Design Engineer / Turkish Aerospace
-            </h3>
+            <div class="print:flex print:items-baseline print:gap-2">
+              <h3 class="text-[1.5rem] font-bold tracking-tight">
+                Software Design Engineer / Turkish Aerospace
+              </h3>
+              <p class="text-on-surface/50 text-sm mt-1 print:mt-0">Defense, Avionics</p>
+            </div>
             <span class="text-[1rem] font-black tabular-nums"
               >08.2016 — 08.2017</span
             >
           </div>
           <ul class="list-disc pl-5 text-on-surface/70 leading-relaxed max-w-2xl text-sm flex flex-col gap-1">
-            <li>Wrote the <strong>bootloader</strong> and <strong>I2C drivers</strong> in C for the trainer aircraft's Symbol Generator and Rudder Assistant System LRUs.</li>
+            <li>Wrote the <strong>bootloader</strong> and <strong>I2C</strong> drivers in C for the trainer aircraft's Symbol Generator and Rudder Assistant System LRUs.</li>
             <li>Built an <strong>ARINC 429</strong> data simulator in C#/.NET for the transport-aircraft avionics modernization's verification environment.</li>
           </ul>
         </div>
@@ -335,16 +353,19 @@ const skills: { group: string; items: string[] }[] = [
           <div
             class="flex justify-between items-baseline border-b border-on-surface/5 pb-4"
           >
-            <h3 class="text-[1.5rem] font-bold tracking-tight">
-              Software Engineer / AYESAŞ
-            </h3>
+            <div class="print:flex print:items-baseline print:gap-2">
+              <h3 class="text-[1.5rem] font-bold tracking-tight">
+                Software Engineer / AYESAŞ
+              </h3>
+              <p class="text-on-surface/50 text-sm mt-1 print:mt-0">Defense, Avionics</p>
+            </div>
             <span class="text-[1rem] font-black tabular-nums"
               >08.2014 — 08.2016</span
             >
           </div>
           <ul class="list-disc pl-5 text-on-surface/70 leading-relaxed max-w-2xl text-sm flex flex-col gap-1">
             <li>Wrote LRU firmware requirements in <strong>DOORS</strong> for the trainer aircraft (ICS, MFD, KDU/CDU).</li>
-            <li>Wrote the bootloader, dataloader and <strong>BSP & IO drivers</strong> (Ethernet, serial, flash, NVRAM) in C and Assembly for a MALE-class UAV, with plans and standards under DO-178C.</li>
+            <li>Wrote the bootloader, dataloader and <strong>BSP & IO drivers</strong> (<strong>Ethernet</strong>, <strong>serial</strong>, <strong>flash</strong>, <strong>NVRAM</strong>) in C and Assembly for a <strong>MALE-class UAV</strong>, with plans and standards under <strong>DO-178C</strong>.</li>
           </ul>
         </div>
 
@@ -353,15 +374,18 @@ const skills: { group: string; items: string[] }[] = [
           <div
             class="flex justify-between items-baseline border-b border-on-surface/5 pb-4"
           >
-            <h3 class="text-[1.5rem] font-bold tracking-tight">
-              Software Engineer / Bilişim AŞ
-            </h3>
+            <div class="print:flex print:items-baseline print:gap-2">
+              <h3 class="text-[1.5rem] font-bold tracking-tight">
+                Software Engineer / Bilişim AŞ
+              </h3>
+              <p class="text-on-surface/50 text-sm mt-1 print:mt-0">Civil Aviation</p>
+            </div>
             <span class="text-[1rem] font-black tabular-nums"
               >06.2013 — 08.2014</span
             >
           </div>
           <ul class="list-disc pl-5 text-on-surface/70 leading-relaxed max-w-2xl text-sm flex flex-col gap-1">
-            <li>Developed and supported the civil-aviation authority's (DGCA) information system in JavaServer Faces.</li>
+            <li>Developed and supported the <strong>civil-aviation</strong> authority's (DGCA) information system in <strong>JavaServer Faces</strong>.</li>
             <li>Built a business-intelligence R&D application in PHP, Java and JavaScript on Oracle, MySQL and MS SQL.</li>
           </ul>
         </div>
@@ -399,16 +423,13 @@ const skills: { group: string; items: string[] }[] = [
             </div>
           ))
         }
-        <p class="hidden print:block text-[9pt] leading-snug">
+        <ul class="hidden print:block text-[9pt] leading-snug">
           {
-            skills.map(({ group, items }, i) => (
-              <span>
-                <strong>{group}:</strong> {items.join(", ")}
-                {i < skills.length - 1 ? "; " : "."}
-              </span>
+            skills.map(({ group, items }) => (
+              <li><strong>{group}:</strong> {items.join(", ")}</li>
             ))
           }
-        </p>
+        </ul>
       </div>
     </section>
 
@@ -776,7 +797,7 @@ const skills: { group: string; items: string[] }[] = [
         margin-bottom: 0.6rem !important;
       }
 
-      /* The two oldest roles keep their title and dates, and drop the rest. */
+      /* The two oldest roles keep their title, sector and dates, and drop the rest. */
       #cv [data-compact-in-print] > p,
       #cv [data-compact-in-print] > ul {
         display: none !important;
@@ -804,6 +825,11 @@ const skills: { group: string; items: string[] }[] = [
 
       #cv ul li {
         padding-bottom: 0.15rem !important;
+      }
+
+      /* Keeps the first job on page one, under the opening block. */
+      #cv .leading-relaxed {
+        line-height: 1.5 !important;
       }
 
       #cv .gap-3 {
