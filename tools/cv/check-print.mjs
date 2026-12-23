@@ -102,7 +102,7 @@ try {
   check("the skill tags are screen only", !(await page.locator("#cv-skills span").first().isVisible()));
   check("the skill cloud beside the jobs is screen only", !(await page.locator("#cv-skill-cloud").isVisible()));
   check("the skills print on paper", await page.locator("#cv-skills").isVisible());
-  check("the MSc is in the timeline", text.includes("MSc. in Multimedia Informatics / Middle East Technical University"));
+  check("the MSc is in Education", (await page.locator("#education").innerText()).includes("MSc. in Multimedia Informatics"));
 
   await page.pdf({ path: pdfPath, format: "A4", printBackground: true });
   const pdf = fs.readFileSync(pdfPath, "latin1");
