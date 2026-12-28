@@ -13,7 +13,7 @@ const threads = [
     dot: "bg-tertiary",
     icon_color: "text-tertiary",
     rule: "border-tertiary",
-    body: "An online course twice a week, on Monday and Thursday evenings, working through A0 to A2 material. The target is B1 — Staatsexamen NT2, Programma I. No exam booked, and no certificate yet.",
+    body: "An online course twice a week, on Monday and Thursday evenings, working through A0 to A2 material. The target is A2. No exam booked, and no certificate yet.",
   },
   {
     icon: "smart_toy",
@@ -32,7 +32,16 @@ const threads = [
     dot: "bg-primary-container",
     icon_color: "text-primary-container",
     rule: "border-primary-container",
-    body: "Ten lessons in at Peakz Padel in Eindhoven, rating somewhere around 7–8, with a couple of weeks of classes still to run. Joining David Lloyd this month for the courts, the pool and whatever else is in there.",
+    body: "Lessons at Peakz Padel in Eindhoven since July, and a rating somewhere around 7–8.",
+  },
+  {
+    icon: "sports_baseball",
+    period: "Since November 2026",
+    title: ["TENNIS", "LESSONS"],
+    dot: "bg-tertiary",
+    icon_color: "text-tertiary",
+    rule: "border-tertiary",
+    body: "At David Lloyd in Eindhoven since September, for the courts and the pool, and in weekly tennis lessons there since November.",
   },
 ];
 
@@ -60,7 +69,12 @@ const sports = [
   {
     name: "Padel",
     level: "Rating 7–8",
-    note: "Peakz Padel in Eindhoven, and Jack's Hustle. Currently taking classes.",
+    note: "At Peakz Padel in Eindhoven, its Jack's Hustle evenings included, and at David Lloyd.",
+  },
+  {
+    name: "Tennis",
+    level: "In lessons",
+    note: "Weekly at David Lloyd in Eindhoven, since November 2026.",
   },
   {
     name: "Football",
@@ -75,12 +89,12 @@ const sports = [
   {
     name: "American football",
     level: "Retired, 2009–2024",
-    note: "Hacettepe Red Deers in Ankara from 2009 to 2022, and the Turkish national team in those years. Two more seasons with the Eindhoven Raptors after the move. National champion in 2010, 2011 and 2016.",
+    note: "Hacettepe Red Deers in Ankara from 2009 to 2022, and the Turkish national team in those years. Two more seasons with the Eindhoven Raptors after the move. University league champion in 2010 and 2011, first division champion in 2016.",
   },
 ];
 
 const facts = [
-  { label: "National titles", value: "3" },
+  { label: "League titles", value: "3" },
   { label: "Years of American football", value: "15" },
   { label: "Dutch classes a week", value: "2" },
   { label: "Eindhoven 20K, once", value: "2:01" },
@@ -204,7 +218,7 @@ const facts = [
       <div class="grid grid-cols-1 md:grid-cols-2 gap-1 bg-surface-container-highest p-1 min-w-0 [&>*]:min-w-0">
         {
           sports.map((s) => (
-            <div class="bg-surface-container-low p-8 flex flex-col gap-3 min-w-0">
+            <div class="bg-surface-container-low p-8 flex flex-col gap-3 min-w-0 md:[&:last-child:nth-child(odd)]:col-span-2">
               <div class="flex items-baseline justify-between gap-4 flex-wrap">
                 <h3 class="text-xl font-bold tracking-tight">{s.name}</h3>
                 <span class="text-[0.65rem] uppercase font-bold tracking-widest px-3 py-1 bg-on-surface text-surface shrink-0">

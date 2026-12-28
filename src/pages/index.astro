@@ -19,7 +19,7 @@ const icons: Record<string, string> = {
   balls: '<circle cx="9" cy="14" r="5"/><path d="M4.2 12.5c3.2.6 5.7 3.1 6.4 6.3"/><circle cx="16.5" cy="7.5" r="4"/><path d="M12.8 6c2 .5 3.6 2.1 4.1 4.1"/>',
   case: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 6h6M9 9h6"/>',
   cpu: '<rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
-  gpu: '<rect x="2" y="7" width="20" height="10" rx="1"/><circle cx="8" cy="12" r="3"/><path d="M14 10h5M14 14h5"/>',
+  laptop: '<rect x="4" y="5" width="16" height="10" rx="1"/><path d="M4 15l-2 4h20l-2-4"/>',
   ram: '<rect x="2" y="7" width="20" height="10" rx="1"/><path d="M6 7v10M10 7v10M14 7v10M18 7v10"/>',
 };
 
@@ -97,7 +97,7 @@ const kits = [
   },
   {
     name: "Computation Unit_01",
-    tag: "HOME_SERVER",
+    tag: "SERVER_LAPTOP",
     items: [
       {
         icon: "case",
@@ -109,12 +109,8 @@ const kits = [
         component: "CPU",
         model: "AMD Ryzen 5 7600 (6-Core/12-Thread)",
       },
-      {
-        icon: "gpu",
-        component: "GPU",
-        model: "RTX 4060 Ti 16GB (AI & Transcoding)",
-      },
       { icon: "ram", component: "RAM", model: "Corsair Vengeance 32GB 5200MHz" },
+      { icon: "laptop", component: "Laptop", model: "Microsoft Surface Pro" },
     ],
   },
 ];
