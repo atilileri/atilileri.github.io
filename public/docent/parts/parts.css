@@ -1,0 +1,11 @@
+:root { color-scheme: light dark; }
+body {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  font: 1.125rem/1.6 system-ui, sans-serif;
+}
+h1 { line-height: 1.2; }
+.pages { padding: 0; list-style: none; }
+.pages a { display: block; padding: .75rem 0; }
+.pages time { display: block; font-size: .875rem; opacity: .7; }
