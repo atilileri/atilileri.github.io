@@ -4,6 +4,8 @@ Personal website and digital garden of Atıl İlerialkan, built with [Astro](htt
 
 Other repos serve paths on the same domain: [garden](https://github.com/atilileri/garden) (`/garden/`), [asml-ai](https://github.com/atilileri/asml-ai) (`/asml-ai/`, the ASML AI deck) and [20261209](https://github.com/atilileri/20261209) (`/20261209/`, the hidden birthday games). Keep those paths free here: a page this site builds at one of them would collide with that repo's site.
 
+`public/docent/` (`/docent/`) is written by the publish command of the private `docent` repo, which replaces the whole folder. Don't edit it here.
+
 ## Architecture
 
 ### Core Framework
