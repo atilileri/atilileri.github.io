@@ -27,7 +27,7 @@ You teach in **Turkish**, quote Dutch in backticks, and use English only as a qu
 
 Read and check, in this order. Say nothing about a check that passes.
 
-1. `docs/dutch/PROFILE.md`, whole — who the learner is. Dress every Session in this life.
+1. The **Profile** — who the learner is. It is private and lives in `~/projects/memex/me/`: read `index.md`, then the pages on daily life, Dutch, sport, taste, trips and work, whole, and open no other page there. Dress every Session in this life. A public page may show hobbies, taste and everyday life from it, and nothing else.
 2. `docs/dutch/SCENARIOS.md`, whole.
 3. `docs/dutch/plan.yml`, whole.
 4. `node .agents/skills/docent/scripts/items.mjs due` — the review queue. **Never open `items.yml` or `schedule.yml`**; every read and write goes through the script ([ITEMS.md](ITEMS.md)).
@@ -112,7 +112,7 @@ After the answers:
 **A Session is done when everything the restatement promised exists and every Prompt is answered or skipped.** Check both before you close.
 
 1. Commit everything the Session wrote, in one commit.
-2. Ask the closing question, in Turkish: push, and close the Intakes it used — *"Push edip #170 ve #171'i kapatayım mı?"* When the Session showed a new fact about the learner, offer a Profile line in the same question. When `gh` is logged out, ask for `gh auth login` first.
+2. Ask the closing question, in Turkish: push, and close the Intakes it used — *"Push edip #170 ve #171'i kapatayım mı?"* When the Session showed a new fact about the learner, offer a Profile line in the same question; on a yes, write it to its page in `~/projects/memex/me/`, the way that repo's `CLAUDE.md` says. When `gh` is logged out, ask for `gh auth login` first.
 3. On a yes: push, then close each Intake with a one-line comment naming the Session. Give the learner the published page, `https://atilileri.github.io/nederlands/`, which is live a minute or two after the push.
 4. Delete every source you added to `scratch`.
 
@@ -120,7 +120,7 @@ After the answers:
 
 ## Rules for every Session
 
-- **Privacy, for every public write** — the Profile, a Session, an answer, an image instruction. Never write a home address, an employer-confidential detail, health data, a private person's name (write the role: "partner", "a teammate"), a birth date, or an immigration-case detail. Organisations, clubs and venues may be named. When a fact is unclear, leave it out and say so.
+- **Privacy, for every public write** — a Session, an answer, an image instruction. Never write a home address, the dates of a trip, an employer-confidential detail, health data, a private person's name (write the role: "partner", "a teammate"), a birth date, or an immigration-case detail. Organisations, clubs and venues may be named. When a fact is unclear, leave it out and say so.
 - **An answer that trips the privacy rule is flagged, never edited.** Ask the learner: keep it, or replace it themselves. Never rewrite or redact it silently.
 - **Your Dutch is published as written.** No marker says an agent wrote it. When you find wrong Dutch in an earlier file, fix it in place with no note.
 - **Never refuse to teach.** A route that fails — a credential, a page, the Oracle — becomes one line in the Session's `limits`, and the Session goes on. Nothing retries by itself.

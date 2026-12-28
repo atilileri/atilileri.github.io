@@ -75,7 +75,7 @@ How far above the exam an Objective sits: `exam` (B1, Staatsexamen NT2 Programma
 _Avoid_: Level, difficulty, grade
 
 **Profile**:
-The standing description of who the learner is — work, life, sport, taste, people, and Dutch so far. Public, current-state, and revised in place. It colours every Session; it never decides what is taught.
+The standing description of who the learner is — work, daily life, sport, taste, trips, and Dutch so far. Private, current-state, and revised in place, on the learner's own pages in memex (`~/projects/memex/me/`). It colours every Session; it never decides what is taught.
 _Avoid_: Bio, persona, about-me, memory
 
 **Scenario**:

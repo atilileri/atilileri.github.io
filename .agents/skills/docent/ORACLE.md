@@ -51,6 +51,6 @@ A Picture is one image the Oracle draws, owned by one Hook, Trap, Lesson or Teks
 - *Write every Dutch string exactly, letter for letter. Never translate a quoted string. Use no Turkish `İ` or `ı` inside a Dutch word.* With `--language tr` the model otherwise translates or Turkish-capitalises the Dutch.
 - Few captions, and the object facts the model gets wrong (a padel racket has no strings).
 - **No famous name.** The image filter refuses it silently; the name stays in the Hook text.
-- Facts the public Profile already publishes may go in; the Profile file itself never does.
+- Facts the site already publishes may go in; the private Profile never does.
 
 **Read every image when its job ends.** A Dutch word written wrong costs one retry; a second failure deletes the file and the declaration, leaves the owner in text, and adds one line to `limits`. The `<img>` rule is in [SITE.md](SITE.md).

@@ -12,7 +12,7 @@ prose**, which no earlier form did. A Lesson is Turkish and quotes Dutch words; 
 Tekst is a Dutch text the learner reads whole.
 
 That creates a problem the map had not met. The learner sits at A0–A2 by
-[`PROFILE.md`](../PROFILE.md), so they cannot judge B1 Dutch. No Dutch-capable
+the Profile, so they cannot judge B1 Dutch. No Dutch-capable
 human reads the post before it goes online. The Oracle can check the text, but
 [#130](https://github.com/atilileri/atilileri.github.io/issues/130) rules that an
 unavailable route degrades to a stated limitation — so a check that can block
