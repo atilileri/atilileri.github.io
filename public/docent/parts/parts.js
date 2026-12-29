@@ -32,6 +32,7 @@ class DPage extends HTMLElement {
     this.clips();
     this.window = make("aside", { hidden: true });
     this.append(this.window);
+    for (const change of ["resize", "scroll"]) visualViewport.addEventListener(change, () => this.place());
 
     this.show();
     this.addEventListener("click", (e) => this.tap(e));
@@ -160,8 +161,17 @@ class DPage extends HTMLElement {
     if (more) this.window.append(make("small", { textContent: more, lang: "nl" }));
     if (note) this.window.append(make("em", { textContent: note, lang: "tr" }));
     this.window.hidden = false;
+    this.place();
     const covered = word.getBoundingClientRect().bottom + 16 - this.window.getBoundingClientRect().top;
     if (covered > 0) scrollBy({ top: covered, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  }
+
+  // A zoomed phone shows only a part of the page, and "fixed" keeps to the whole. So then the window
+  // goes to the bottom of the part in sight, in its usual size.
+  place() {
+    const { scale, width, height, offsetLeft, offsetTop } = visualViewport;
+    this.window.style = scale < 1.01 ? "" : `inset: 0 auto auto 0; width: ${width * scale}px; transform-origin: 0 0;
+      transform: translate(${offsetLeft}px, ${offsetTop + height}px) scale(${1 / scale}) translateY(-100%)`;
   }
 
   // Sending: one Discord message per page. The first tap makes it, later taps change it.
