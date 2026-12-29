@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse: lief of gevaarlijk?</title>
+<meta name="date" content="2026-12-28">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="parts/proef.css">
+<script type="module" src="parts/proef.js"></script>
+</head>
+<body>
+<!-- PROTOTYPE for ticket 5: one of three pages to compare. Gaps show the Turkish word. -->
+<d-page id="proef-ai" class="ai">
+
+<p class="soort">AI-nieuws, december 2026</p>
+<h1>Muse: lief of gevaarlijk?</h1>
+
+<p>Je opent WhatsApp en je ziet een <d-gap hint="küçük" note="het poppetje → een klein poppetje (geen -e)">klein</d-gap> poppetje. Het heet Muse. Het is een AI-assistent van Meta, het <d-gap hint="büyük" note="het bedrijf → het grote bedrijf (met ‘het’: wel -e)">grote</d-gap> bedrijf van WhatsApp en Instagram. Sinds 7 december is Muse ook in Nederland.</p>
+<p>Een gewone chatbot geeft alleen <d-gap hint="cevaplar" note="het antwoord → de antwoorden">antwoorden</d-gap>. Muse doet ook dingen voor je: websites bezoeken, reizen boeken, mails schrijven. Is dat handig? Probeer het maar.</p>
+
+<p class="klein">Dit gesprek is verzonnen.</p>
+<div class="chat">
+<p class="muse">Hoi! Ik ben Muse. Ik ben er <d-gap hint="için" note="om + te + helpen: niçin? amaç">om</d-gap> je <d-gap hint="-mek" note="om + te + helpen: niçin? amaç">te</d-gap> helpen. Wat wil je vrijdag doen?</p>
+
+<d-choice id="keuze-1">
+<a href="#film" tr="Güzel bir film ara.">Zoek een leuke film.</a>
+<a href="#eten" tr="Ucuz bir restoran ara.">Zoek een goedkoop restaurant.</a>
+</d-choice>
+
+<d-scene id="film">
+<p class="muse">Ik zie drie leuke <d-gap hint="filmler" note="de film → de films">films</d-gap>. De eerste is spannend, maar heel <d-gap hint="uzun" note="aan het eind van de zin: geen -e; lang ↔ kort">lang</d-gap>. De tweede is een <d-gap hint="kısa" note="de komedie → een korte komedie">korte</d-gap> komedie. Ik neem de komedie. De film begint om acht uur.</p>
+</d-scene>
+
+<d-scene id="eten">
+<p class="muse">Ik zie twee goedkope <d-gap hint="restoranlar" note="het restaurant → de restaurants">restaurants</d-gap>. Het eerste is <d-gap hint="büyük" note="aan het eind van de zin: geen -e">groot</d-gap> en licht. Het tweede is klein en gezellig, en het eten is <d-gap hint="taze" note="vers ↔ rot">vers</d-gap>. Ik neem het tweede. Er is plaats om acht uur.</p>
+</d-scene>
+
+<div data-after="keuze-1">
+<p class="muse">Zal ik twee plaatsen reserveren? Dan wil ik eerst je agenda en je mail openen. Mag dat?</p>
+<d-choice id="keuze-2">
+<a href="#ja" tr="Evet, bu kolay.">Ja, dat is makkelijk.</a>
+<a href="#nee" tr="Hayır, onu kendim yaparım.">Nee, dat doe ik zelf.</a>
+</d-choice>
+</div>
+
+<d-scene id="ja"><p class="muse">Klaar! Twee plaatsen, vrijdag om acht uur. Veel plezier!</p></d-scene>
+<d-scene id="nee"><p class="muse">Geen probleem. Hier is de website. Veel plezier!</p></d-scene>
+</div>
+
+<div data-after="keuze-2" data-with="ja">
+<p>Dat was <d-gap hint="kolay" note="aan het eind van de zin: geen -e; makkelijk ↔ moeilijk">makkelijk</d-gap>. Je bent in tien seconden klaar. Maar nu kan Muse ook je andere mails lezen: van je werk, van je dokter, van je familie.</p>
+</div>
+<div data-after="keuze-2" data-with="nee">
+<p>Nu moet je zelf zoeken en klikken. Dat is niet <d-gap hint="zor" note="aan het eind van de zin: geen -e; moeilijk ↔ makkelijk">moeilijk</d-gap>, maar het kost vijf minuten. Je mails blijven wel van jou.</p>
+</div>
+
+<div data-after="keuze-2">
+<h2>De test</h2>
+<ul class="test">
+<li class="plus">Het is makkelijk. Je schrijft gewoon een <d-gap hint="kısa" note="het bericht → een kort bericht (geen -e)">kort</d-gap> bericht.</li>
+<li class="plus">Je kunt Muse gratis gebruiken.</li>
+<li class="plus">Muse vraagt het eerst en koopt dan pas iets. Dat zegt Meta.</li>
+<li class="min">Muse leest ook de mails van je <d-gap hint="arkadaşlar" note="de vriend → de vrienden">vrienden</d-gap>. Zij weten dat niet.</li>
+<li class="min">Muse kan <d-gap hint="pahalı" note="de fouten (meervoud) → dure fouten; duur → dure (één u)">dure</d-gap> fouten maken en bijvoorbeeld een verkeerde vlucht boeken.</li>
+<li class="min">Je kunt het poppetje niet weghalen uit WhatsApp.</li>
+</ul>
+<p>De Consumentenbond helpt mensen die iets kopen. Ook zij kijken naar Muse. Hun advies is kort: gebruik het niet.</p>
+
+<d-choice id="keuze-3">
+<p>Wat wil je zien?</p>
+<a href="#nieuws" tr="Muse haberi: iki dakika, kolay Hollandaca.">Het nieuws over Muse: twee minuten, makkelijk.</a>
+<a href="#klokhuis" tr="ChatGPT üzerine Klokhuis: beş buçuk dakika, zor ve hızlı.">Klokhuis over ChatGPT: vijf minuten, moeilijk en snel.</a>
+<a href="#niets" tr="Hiçbir şey, yeter.">Niets. Het is goed zo.</a>
+</d-choice>
+</div>
+
+<d-scene id="nieuws">
+<a class="kijk" href="https://npo.nl/start/afspelen/nos-journaal-in-makkelijke-taal_621?start=36" target="_blank" rel="noopener"><b>▶ Kijk op NPO Start</b><small>NOS Journaal in Makkelijke Taal. Begint op 0:36. Stop op 2:37, bij ASML.</small></a>
+</d-scene>
+<d-scene id="klokhuis">
+<button class="kijk" data-play="https://player.ntr.nl/index.php?id=WO_NTR_20300768"><b>▶ Speel hier af</b><small>Het Klokhuis: Is chatten met ChatGPT riskant?</small></button>
+</d-scene>
+<d-scene id="niets"><p>Prima.</p></d-scene>
+
+<div data-after="keuze-3">
+<p>Muse heeft een <d-gap hint="sevimli" note="het gezicht → een lief gezicht (geen -e)">lief</d-gap> gezicht. Maar een lief gezicht is nog geen goede vriend.</p>
+<p class="slot">Einde</p>
+</div>
+
+</d-page>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De rode sleutel</title>
+<meta name="date" content="2026-12-28">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="parts/proef.css">
+<script type="module" src="parts/proef.js"></script>
+</head>
+<body>
+<!-- PROTOTYPE for ticket 5: one of three pages to compare. Gaps show nothing but a line. -->
+<d-page id="proef-mysterie" class="mysterie">
+
+<p class="soort">Aflevering 1</p>
+<h1>De rode sleutel</h1>
+<img src="pictures/proef-station.svg" alt="Een station in de regen. Een man met een gele paraplu loopt weg. Op de grond ligt een rode sleutel.">
+
+<p>Het is zaterdagavond, tien voor zeven. Mila staat op het station. Het is <d-gap note="aan het eind van de zin: geen -e">koud</d-gap> en het regent. Haar trein heeft vertraging.</p>
+<p>Naast haar staat een man met een <d-gap note="de paraplu → een gele paraplu">gele</d-gap> paraplu. Hij kijkt op zijn <d-gap note="het horloge → zijn oude horloge">oude</d-gap> horloge. Dan loopt hij snel weg.</p>
+<p>Er valt iets op de grond. Het is een kleine, <d-gap note="de sleutel → een rode sleutel">rode</d-gap> sleutel. Op de sleutel staat een nummer: 27.</p>
+
+<d-choice id="keuze-1">
+<p>Wat doet Mila?</p>
+<a href="#roept" tr="Adama seslenir.">Ze roept de man.</a>
+<a href="#pakt" tr="Anahtarı alır.">Ze pakt de sleutel.</a>
+</d-choice>
+
+<d-scene id="roept">
+<p>“Meneer! Uw sleutel!” roept Mila.</p>
+<p>De man stopt. Hij kijkt naar haar, en zijn gezicht wordt <d-gap note="na ‘wordt’: geen -e">wit</d-gap>. “Nee,” zegt hij. “Die sleutel is niet van mij. Hij is van jou, Mila.”</p>
+<p>Dan is hij weg. Mila pakt de sleutel.</p>
+</d-scene>
+
+<d-scene id="pakt">
+<p>De sleutel is <d-gap note="zwaar ↔ licht">zwaar</d-gap>. En hij is warm. Dat is vreemd, op zo’n koude avond.</p>
+<p>Aan de sleutel zit een briefje. Er staat één woord op, in <d-gap note="de letters (meervoud) → blauwe letters">blauwe</d-gap> letters: MILA.</p>
+</d-scene>
+
+<div data-after="keuze-1">
+<p>Hoe kent die man haar naam?</p>
+<p>Naast de trap is een lange muur met grijze <d-gap note="de deur → de deuren">deuren</d-gap>. Het zijn kluisjes. Nummer 27 is er ook. Aan de muur hangt een bord.</p>
+
+<section class="bord">
+<h2>Kluisjes</h2>
+<p><b>Nummer 1 tot en met 20</b><br>U betaalt met uw pas. De deur gaat open.</p>
+<p><b>Nummer 21 tot en met 40</b><br>Deze kluisjes zijn oud. U hebt een sleutel én een code nodig. De code krijgt u bij de balie.</p>
+<p><b>De balie is open</b><br>maandag tot en met vrijdag: 8.00 – 20.00 uur<br>zaterdag: 9.00 – 19.00 uur<br>zondag: dicht</p>
+<p><b>Let op!</b> In het laatste kwartier geeft de balie geen codes meer. Bent u te laat? Ga dan naar de kiosk op spoor 1. De kiosk is elke dag open tot 22.00 uur.</p>
+</section>
+
+<d-choice id="keuze-2">
+<p>Het is nog steeds tien voor zeven. Waar gaat Mila naartoe?</p>
+<a href="#balie" tr="Danışmaya.">Naar de balie.</a>
+<a href="#kluisje" tr="27 numaralı dolaba.">Naar kluisje 27.</a>
+<a href="#kiosk" tr="Büfeye.">Naar de kiosk.</a>
+</d-choice>
+</div>
+
+<d-scene id="balie">
+<p>Mila rent naar de balie. Er zit nog een vrouw. “Sorry,” zegt ze. “Vandaag sluiten we om zeven uur. Na kwart voor zeven geef ik geen codes meer. U bent vijf <d-gap note="de minuut → de minuten (één u)">minuten</d-gap> te laat. Ga maar naar de kiosk.”</p>
+</d-scene>
+
+<d-scene id="kluisje">
+<p>De sleutel past. Maar de deur blijft dicht. Op een klein scherm staat: CODE? Mila leest het bord nog een keer. Voor de balie is het vijf <d-gap note="de minuut → de minuten (één u)">minuten</d-gap> te laat. Dus gaat ze naar de kiosk.</p>
+</d-scene>
+
+<d-scene id="kiosk">
+<p>Goed gelezen! De balie is nog open, maar geeft in de laatste vijftien <d-gap note="de minuut → de minuten (één u)">minuten</d-gap> geen codes meer. Mila gaat direct naar spoor 1.</p>
+</d-scene>
+
+<div data-after="keuze-2">
+<p>De jongen in de kiosk kijkt naar de sleutel en dan naar Mila.</p>
+<p>“Alweer?” zegt hij. “U was hier een uur geleden ook. In een <d-gap note="de jas → een groene jas">groene</d-gap> jas.”</p>
+<p>Mila heeft geen groene jas. Haar jas is zwart.</p>
+<p>De jongen geeft haar een papiertje met vier cijfers. Bij kluisje 27 heeft Mila twee handen nodig <d-gap note="om + te + openen: niçin? amaç">om</d-gap> de zware deur <d-gap note="om + te + openen: niçin? amaç">te</d-gap> openen.</p>
+<p>In het kluisje liggen een telefoon en een groene jas. De jas is nog <d-gap note="nat ↔ droog">nat</d-gap> van de regen.</p>
+<p>Dan gaat de telefoon. Op het scherm staat: <b>Mila belt.</b></p>
+
+<d-choice id="keuze-3">
+<p>Wat doet Mila?</p>
+<a href="#telefoon" tr="Telefonu açar.">Ze pakt de telefoon.</a>
+<a href="#jas" tr="Montu giyer.">Ze trekt de jas aan.</a>
+</d-choice>
+</div>
+
+<d-scene id="telefoon">
+<p>“Hallo?” zegt Mila.</p>
+<p>“Eindelijk,” zegt een <d-gap note="de stem → een zachte stem; zacht ↔ hard">zachte</d-gap> stem. Mila kent die stem heel goed. Het is haar eigen stem. “Luister. Neem morgen niet de trein.”</p>
+</d-scene>
+
+<d-scene id="jas">
+<p>De jas past precies. In de zak zit een treinkaartje. Mila leest de datum. Het is een kaartje van morgen.</p>
+<p>De telefoon stopt. Er komt een <d-gap note="het bericht → een kort bericht (geen -e)">kort</d-gap> bericht: “Goed zo. Nu ben je mij.”</p>
+</d-scene>
+
+<div data-after="keuze-3">
+<p>Mila kijkt naar buiten. Daar staat de man met de gele paraplu, in de <d-gap note="de regen → de donkere regen; donker ↔ licht">donkere</d-gap> regen. Naast hem staat een vrouw. Ze heeft een groene jas aan.</p>
+<p>De vrouw heeft het gezicht van Mila.</p>
+<img src="pictures/proef-buiten.svg" alt="Buiten staan de man met de gele paraplu en een vrouw in een groene jas.">
+<p class="slot">Wordt vervolgd</p>
+</div>
+
+</d-page>
+</body>
+</html>
