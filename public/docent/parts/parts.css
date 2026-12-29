@@ -1,8 +1,8 @@
 /* The look of every page. Changed together with parts.js, and checked on every page before it goes live. */
-:root { color-scheme: light; font: 1.4rem/1.6 system-ui, sans-serif; color: #1d1d1f; background: #fffdf8; }
+:root { color-scheme: light; font: 1.125rem/1.65 system-ui, sans-serif; color: #1d1d1f; background: #fffdf8; }
 body { --c: #1d4ed8; max-width: 34rem; margin: 0 auto; padding: 1rem; touch-action: manipulation; } /* two quick taps don't zoom */
 /* A phone that asks for desktop sites gets 980 px, shrunk to its screen. Everything is in rem, so this makes it a phone page again. */
-@media (any-pointer: coarse) and (orientation: portrait) and (min-width: 900px) and (max-width: 1000px) { :root { font-size: 5.7vw; } }
+@media (any-pointer: coarse) and (orientation: portrait) and (min-width: 900px) and (max-width: 1000px) { :root { font-size: 4.5vw; } }
 [hidden] { display: none !important; }
 h1 { font-size: 1.8rem; line-height: 1.2; margin: .2rem 0 1rem; }
 h2 { font-size: 1.25rem; margin: 2rem 0 .5rem; }
@@ -63,9 +63,9 @@ details li { font-size: .8rem; overflow-wrap: anywhere; }
 
 /* The word window */
 aside { position: fixed; inset: auto 0 0; display: grid; gap: .1rem; box-sizing: border-box; padding: .5rem 1rem .9rem; background: #fff; border-top: 3px solid var(--c); box-shadow: 0 -8px 30px #0003; line-height: 1.4; }
-aside div { display: flex; align-items: center; gap: .8rem; min-height: 2.8rem; color: #57534e; }
+aside div { display: flex; align-items: center; gap: .8rem; color: #57534e; }
 aside button { border: 0; border-radius: 2rem; width: 2.8rem; height: 2.8rem; background: #0000000d; font-size: 1.2rem; }
-aside strong { font-size: 1.5rem; }
+aside strong { font-size: 1.3rem; }
 aside small { color: #57534e; }
 aside em { font-style: normal; color: #9a3412; }
 
