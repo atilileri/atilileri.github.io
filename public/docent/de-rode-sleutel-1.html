@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De rode sleutel 1</title>
+<meta name="date" content="2026-12-29">
+<meta name="lesson" content="5.2">
+<meta name="exam" content="reading">
+<meta name="knm" content="">
+<link rel="stylesheet" href="parts/parts.css">
+<script type="module" src="parts/parts.js"></script>
+</head>
+<body>
+<d-page id="de-rode-sleutel-1" kind="mystery">
+
+<d-label>Aflevering 1</d-label>
+<h1>De rode sleutel</h1>
+<img src="pictures/rode-sleutel-station.svg" alt="Een station in de regen. Een man met een gele paraplu loopt weg. Op de grond ligt een rode sleutel.">
+
+<p>Het is zaterdagavond, tien voor zeven. Het is <d-gap note="Cümlenin sonunda sıfat -e almaz: het is koud.">koud</d-gap> en het regent. Mila wacht op de trein.</p>
+<p>Naast haar staat een man met een <d-gap note="de paraplu → een gele paraplu">gele</d-gap> paraplu. Hij kijkt op zijn telefoon en gaat snel weg.</p>
+<p>Mila ziet een kleine, <d-gap note="de sleutel → een rode sleutel">rode</d-gap> sleutel. Op de sleutel staat: 27.</p>
+
+<d-choice id="keuze-1">
+<p>Wat doet Mila?</p>
+<a href="#man" tr="Adamın yanına gider.">Ze gaat naar de man.</a>
+<a href="#sleutel" tr="Anahtarı alır.">Ze pakt de sleutel.</a>
+</d-choice>
+
+<d-scene id="man">
+<p>“Meneer, uw sleutel!”</p>
+<p>“Nee,” zegt de man. “Die sleutel is van jou, Mila.”</p>
+</d-scene>
+
+<d-scene id="sleutel">
+<p>De sleutel is <d-gap note="Cümlenin sonunda sıfat -e almaz. Tersi: licht.">zwaar</d-gap>. Er staat ook een naam op: Mila.</p>
+</d-scene>
+
+<d-then after="keuze-1">
+<p>Hoe kent die man haar naam? Op het station zijn kluisjes. Mila zoekt nummer 27.</p>
+
+<d-text kind="notice">
+<h2>Kluisjes</h2>
+<p>U hebt een code nodig. Die krijgt u bij de balie.</p>
+<p><b>De balie is open</b><br>maandag tot en met vrijdag: 8.00 – 20.00 uur<br>zaterdag: 9.00 – 18.30 uur<br>zondag: dicht</p>
+<p>Is de balie dicht? Ga naar het café.</p>
+</d-text>
+
+<d-choice id="keuze-2">
+<p>Het is nu zeven uur. Waar krijgt Mila de code?</p>
+<a href="#balie" tr="Danışmada.">Bij de balie.</a>
+<a href="#cafe" tr="Kafede.">In het café.</a>
+</d-choice>
+</d-then>
+
+<d-scene id="balie">
+<p>Op zaterdag gaat de balie om half zeven dicht. Mila gaat naar het café.</p>
+</d-scene>
+
+<d-scene id="cafe">
+<p>Goed gelezen! De balie is dicht.</p>
+</d-scene>
+
+<d-then after="keuze-2">
+<p>In het café werkt een jongen. “Bent u er weer?” zegt hij. “Een uur geleden was u hier ook, met een <d-gap note="de bril → een groene bril">groene</d-gap> bril.”</p>
+<p>Mila heeft een zwarte bril.</p>
+<p>De jongen geeft haar de code. Mila heeft twee <d-gap note="de hand → de handen">handen</d-gap> nodig <d-gap tr="-mek için" note="om + te + fiil: om de deur te openen = kapıyı açmak için">om</d-gap> de deur te openen.</p>
+<p>In het kluisje liggen een telefoon en een groene bril. De bril is <d-gap note="Cümlenin sonunda sıfat -e almaz. Tersi: droog.">nat</d-gap>.</p>
+<p>Dan gaat de telefoon. Er staat: <b>Mila belt.</b></p>
+<p><b>Wordt vervolgd</b></p>
+</d-then>
+
+</d-page>
+</body>
+</html>

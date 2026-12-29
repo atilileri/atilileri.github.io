@@ -1,11 +1,72 @@
-:root { color-scheme: light dark; }
-body {
-  max-width: 34rem;
-  margin: 0 auto;
-  padding: 2rem 1.25rem;
-  font: 1.125rem/1.6 system-ui, sans-serif;
-}
-h1 { line-height: 1.2; }
+/* The look of every page. Changed together with parts.js, and checked on every page before it goes live. */
+:root { color-scheme: light; font: 1.2rem/1.7 system-ui, sans-serif; color: #1d1d1f; background: #fffdf8; }
+body { --c: #1d4ed8; max-width: 34rem; margin: 0 auto; padding: 1.25rem; }
+[hidden] { display: none !important; }
+h1 { font-size: 1.8rem; line-height: 1.2; margin: .2rem 0 1rem; }
+h2 { font-size: 1.25rem; margin: 2rem 0 .5rem; }
+a { color: var(--c); }
+img { display: block; width: 100%; height: auto; border-radius: .8rem; margin: 1rem 0; }
+
+/* The front page */
 .pages { padding: 0; list-style: none; }
 .pages a { display: block; padding: .75rem 0; }
 .pages time { display: block; font-size: .875rem; opacity: .7; }
+
+/* The story. Without JavaScript everything is simply visible. */
+d-page { display: block; padding-bottom: 12rem; }
+d-page[kind="mystery"] { --c: #7c2d12; }
+d-label { display: block; color: var(--c); font-weight: 700; font-size: .95rem; }
+d-word { cursor: pointer; }
+d-word:active { background: #ffe9a8; }
+d-page[ready] :is(d-scene, d-then):not([open]) { display: none; }
+d-gap { background: #ffe1bd; border-radius: .3rem; padding: .1rem .3rem; }
+d-gap[open] .turkish { display: none; }
+d-page[ready] d-gap:not([open]) { border-bottom: 3px dashed #c2410c; background: #fff4e6; border-radius: .3rem .3rem 0 0; cursor: pointer; }
+d-page[ready] d-gap:not([open]) d-word { display: none; }
+.turkish { color: #9a3412; font-style: italic; }
+
+/* Everything that takes the reader somewhere: Dutch, with its Turkish under it */
+d-choice { display: grid; gap: .7rem; margin: 1.5rem 0; }
+d-choice p { margin: 0; font-weight: 700; }
+d-choice a, .end button, d-clip > :is(a, button), .connect button {
+  display: grid; box-sizing: border-box; width: 100%; padding: .7rem 1rem; border: 2px solid var(--c); border-radius: .8rem;
+  color: var(--c); background: #fff; font: inherit; line-height: 1.4; text-align: left; text-decoration: none; cursor: pointer;
+}
+:is(d-choice, .end, d-clip, .connect) small { font-size: .95rem; color: #57534e; }
+d-choice[done] a:not([chosen]) { display: none; }
+:is(d-choice a, .end button)[chosen], d-clip > :is(a, button) { background: var(--c); color: #fff; }
+:is(d-choice a, .end button)[chosen] small, d-clip small { color: #fff; }
+d-clip { display: block; margin: 1.2rem 0; }
+iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: .8rem; }
+
+/* An everyday text: a notice on a wall, a letter, a timetable */
+d-text { display: block; margin: 1.2rem 0; padding: .8rem 1.1rem; border-radius: .6rem; font-size: 1.05rem; line-height: 1.5; }
+d-text h2 { margin: 0; }
+d-text p { margin: .7rem 0; }
+d-text[kind="notice"] { background: #1e3a8a; color: #fff; }
+d-text[kind="notice"] d-word:active { background: #3b5bbd; }
+d-text[kind="letter"] { background: #fff; border: 1px solid #d6d3d1; box-shadow: 0 2px 8px #0001; }
+d-text[kind="timetable"] { background: #fef9c3; }
+d-text table { width: 100%; border-collapse: collapse; }
+d-text :is(td, th) { padding: .35rem .5rem .35rem 0; text-align: left; border-top: 1px solid #0003; }
+
+/* The end */
+footer { margin-top: 2.5rem; font-size: 1.05rem; }
+.end { display: grid; gap: .7rem; padding-top: 1.5rem; border-top: 1px solid #ddd; }
+.end .again { border: 0; padding-inline: 0; background: none; color: #57534e; }
+.status { margin: 0; min-height: 1.5em; font-size: .95rem; color: #166534; }
+details { margin-top: 1rem; color: #57534e; }
+summary { padding: .6rem 0; }
+details li { font-size: .8rem; overflow-wrap: anywhere; }
+
+/* The word window */
+aside { position: fixed; inset: auto 0 0; display: grid; gap: .1rem; padding: .8rem 1.25rem 1.2rem; background: #fff; border-top: 3px solid var(--c); box-shadow: 0 -8px 30px #0003; line-height: 1.4; }
+aside div { display: flex; align-items: center; gap: .8rem; min-height: 2.8rem; color: #57534e; }
+aside button { border: 0; border-radius: 2rem; width: 2.8rem; height: 2.8rem; background: #0000000d; font-size: 1.2rem; }
+aside strong { font-size: 1.5rem; }
+aside small { color: #57534e; }
+aside em { font-style: normal; color: #9a3412; }
+
+/* verbinden.html */
+.connect { display: grid; gap: .8rem; }
+.connect input { box-sizing: border-box; width: 100%; padding: .7rem; font: inherit; border: 1px solid #a8a29e; border-radius: .6rem; }
