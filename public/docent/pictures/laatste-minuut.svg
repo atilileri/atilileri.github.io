@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 230">
+<rect width="390" height="230" fill="#241a3a"/><rect y="188" width="390" height="42" fill="#c98a4b"/><path d="M0 200H390M0 214H390" stroke="#b27539" stroke-width="2"/>
+<g fill="#3a2c5c"><circle cx="20" cy="168" r="13"/><circle cx="52" cy="172" r="13"/><circle cx="84" cy="167" r="13"/><circle cx="148" cy="171" r="13"/><circle cx="180" cy="167" r="13"/><circle cx="212" cy="172" r="13"/><circle cx="244" cy="168" r="13"/><rect y="180" width="260" height="9"/></g><circle cx="116" cy="168" r="13" fill="#facc15"/>
+<rect x="26" y="20" width="176" height="84" rx="8" fill="#0b0716" stroke="#4b3b73" stroke-width="4"/><g font-family="monospace" font-weight="700" text-anchor="middle"><text x="72" y="64" font-size="36" fill="#f87171">70</text><text x="156" y="64" font-size="36" fill="#60a5fa">71</text><text x="114" y="60" font-size="28" fill="#a78bfa">:</text><text x="114" y="94" font-size="24" fill="#fde047">01:00</text></g>
+<g><rect x="352" y="60" width="9" height="130" fill="#6b7280"/><rect x="336" y="26" width="10" height="78" fill="#f8fafc"/><path d="M286 88 H338" stroke="#f97316" stroke-width="6"/><path d="M290 90 L300 124 H324 L334 90 M302 90 L308 124 M314 90 L312 124 M324 90 L318 124 M294 104 H330" stroke="#e5e7eb" stroke-width="2" fill="none"/></g>
+<path d="M216 138 Q240 40 292 62" stroke="#fde047" stroke-width="2.5" stroke-dasharray="4 8" fill="none"/>
+<g transform="translate(262 58)"><circle r="19" fill="#ea7a2c" stroke="#7c3a0e" stroke-width="2.5"/><path d="M-19 0H19M0 -19V19M-13 -14 Q-2 0 -13 14M13 -14 Q2 0 13 14" stroke="#7c3a0e" stroke-width="2.5" fill="none"/></g>
+</svg>

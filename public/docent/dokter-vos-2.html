@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dokter Vos 2</title>
+<meta name="date" content="2026-12-29">
+<meta name="lesson" content="5.2 3.1">
+<meta name="exam" content="reading">
+<meta name="knm" content="">
+<link rel="stylesheet" href="parts/parts.css">
+<script type="module" src="parts/parts.js"></script>
+</head>
+<body>
+<d-page id="dokter-vos-2" kind="mystery">
+
+<d-label>Aflevering 2</d-label>
+<h1>Dokter Vos</h1>
+<img src="pictures/dokter-vos.svg" alt="Een dokter in een witte jas. Naast hem een oranje hand, een blauwe hand en een groene hand.">
+
+<p>“Dokter!” zegt Sanne. “Meneer Bakker is blauw!”</p>
+<p>Vos kijkt naar de man op het bed. “Hoe blauw?”</p>
+<p>“Heel blauw. <d-word tr="onun (erkek)" en="his">Zijn</d-word> handen, <d-word tr="onun (erkek)" en="his">zijn</d-word> neus, alles. Maar hij is <d-gap note="İsimden önce değilse (is/zijn ile) sıfat -e almaz: hij is vrolijk.">vrolijk</d-gap>.”</p>
+
+<d-choice id="keuze-1">
+<p>Wat vraagt Vos?</p>
+<a href="#koud" tr="“Üşüyor musunuz?”">“Hebt u het koud?”</a>
+<a href="#drinken" tr="“Ne içiyorsunuz?”">“Wat drinkt u?”</a>
+</d-choice>
+
+<d-scene id="koud">
+<p>“Nee <d-word tr="(yumuşatır: nee hoor = yok canım)" en="(softener) no, not at all">hoor</d-word>,” zegt meneer Bakker. “Ik drink elke dag <d-gap note="het water → gezond water: het-kelimesi, artikelsiz → -e yok">gezond</d-gap> water. Dan <d-word tr="-sin (ben je ziek = hastasın)" en="are">ben</d-word> je nooit ziek.”</p>
+</d-scene>
+
+<d-scene id="drinken">
+<p>“<d-gap note="het water → gezond water: het-kelimesi, artikelsiz → -e yok">Gezond</d-gap> water,” zegt meneer Bakker. “Elke dag!”</p>
+</d-scene>
+
+<d-then after="keuze-1">
+<p>Hij geeft Sanne een <d-gap note="de fles → een kleine fles">kleine</d-gap> fles.</p>
+
+<d-text kind="notice">
+<h2>Water met zilver</h2>
+<p>Drink één glas per dag.</p>
+<p>Drink het twee weken. Stop dan!</p>
+<p>Niet voor kinderen.</p>
+</d-text>
+
+<p>Meneer Bakker drinkt elke dag één glas. <d-word tr="-dır (al tien jaar = on yıldır)" en="for (ten years now)">Al</d-word> tien jaar.</p>
+
+<d-choice id="keuze-2">
+<p>Wat doet meneer Bakker niet goed?</p>
+<a href="#veel" tr="Günde çok fazla bardak içiyor.">Hij drinkt te veel glazen per dag.</a>
+<a href="#lang" tr="Çok uzun süredir içiyor.">Hij drinkt het al te lang.</a>
+</d-choice>
+</d-then>
+
+<d-scene id="veel">
+<p>“Nee,” zegt Vos. “Hij drinkt één glas per dag. Maar <d-word tr="-dır (al tien jaar = on yıldır)" en="for (ten years now)">al</d-word> tien jaar!”</p>
+</d-scene>
+
+<d-scene id="lang">
+<p>Goed gelezen! Twee weken, en niet tien jaar.</p>
+</d-scene>
+
+<d-then after="keuze-2">
+<p>“Dit water is niet gezond,” zegt Vos. “<d-word tr="-den (gümüşten)" en="from">Van</d-word> zilver <d-word tr="oluyorsun" en="become">word</d-word> je blauw. En je blijft blauw.”</p>
+<p>Meneer Bakker denkt even <d-word tr="nadenken = düşünmek (denkt … na)" en="thinks (denkt … na)">na</d-word>. “Blauw is een <d-gap note="de kleur → een mooie kleur">mooie</d-gap> kleur,” zegt hij.</p>
+<p>In de gang staat dokter Kramer. Hij wil <d-word tr="-dır (al lang = uzun zamandır)" en="for (a long time)">al</d-word> <d-gap tr="uzun zamandır" note="Zarf: al lang = çoktandır">lang</d-gap> de baan van Vos.</p>
+<p>“Mooie <d-gap note="de jas → een groene jas">groene</d-gap> jas, Vos,” zegt hij.</p>
+<p>Vos kijkt naar <d-word tr="onun, kendi (erkek)" en="his">zijn</d-word> jas. “Dank je.”</p>
+<p>Sanne kijkt ook. De jas van Vos is <d-gap note="İsimden önce değilse (is/zijn ile) sıfat -e almaz: de jas is bruin.">bruin</d-gap>.</p>
+<p><b><d-word tr="devam edecek" en="to be continued">Wordt vervolgd</d-word></b></p>
+</d-then>
+
+</d-page>
+</body>
+</html>

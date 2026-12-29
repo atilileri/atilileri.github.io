@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De rode sleutel 2</title>
+<meta name="date" content="2026-12-29">
+<meta name="lesson" content="5.2 2.2">
+<meta name="exam" content="reading">
+<meta name="knm" content="">
+<link rel="stylesheet" href="parts/parts.css">
+<script type="module" src="parts/parts.js"></script>
+</head>
+<body>
+<d-page id="de-rode-sleutel-2" kind="mystery">
+
+<d-label>Aflevering 2</d-label>
+<h1>De rode sleutel</h1>
+<img src="pictures/rode-sleutel-bril.svg" alt="Een kluisje met een groene bril en een telefoon. Op de telefoon staat: Mila belt.">
+
+<p>Mila heeft een telefoon en een <d-gap note="de bril → een groene bril">groene</d-gap> bril in haar <d-gap note="de hand → de handen">handen</d-gap>. De telefoon gaat. Er <d-word tr="yazıyor" en="it says">staat</d-word>: <b>Mila belt.</b></p>
+
+<d-choice id="keuze-1">
+<p>Wat doet Mila?</p>
+<a href="#telefoon" tr="Telefonu eline alır.">Ze pakt de telefoon.</a>
+<a href="#bril" tr="Önce gözlükten bakar.">Ze kijkt eerst door de bril.</a>
+</d-choice>
+
+<d-scene id="telefoon">
+<p>“Hallo?” zegt Mila. Eerst is het <d-gap note="İsimden önce değilse (is/zijn ile) sıfat -e almaz: het is stil.">stil</d-gap>.</p>
+</d-scene>
+
+<d-scene id="bril">
+<p>Gek! Met de bril is alles <d-gap note="İsimden önce değilse (is/zijn ile) sıfat -e almaz: alles is grijs.">grijs</d-gap>. Alleen de sleutel is nog rood. Dan pakt Mila de telefoon.</p>
+</d-scene>
+
+<d-then after="keuze-1">
+<p>“Luister goed,” zegt een vrouw. “Ga vanavond niet naar huis. Ga naar een hotel.”</p>
+<p>Wie is dat? Ze praat precies als Mila <d-gap note="zelf = kendisi">zelf</d-gap>!</p>
+<p>“Nee,” denkt ze. “Ik ga naar huis.” Ze kijkt naar de treinen.</p>
+
+<d-text kind="timetable">
+<h2>Treinen naar Breda</h2>
+<table>
+<tr><td>18.35 uur</td><td>19.15 uur</td></tr>
+<tr><td>19.35 uur</td><td>20.05 uur</td></tr>
+</table>
+<p><b><d-word tr="let op = dikkat et" en="let op = watch out">Let</d-word> <d-word tr="let op = dikkat et" en="let op = watch out">op</d-word>!</b> <d-word tr="-de (cumartesi günü)" en="on">Op</d-word> zaterdag rijdt de trein van 19.15 uur niet.</p>
+</d-text>
+
+<d-choice id="keuze-2">
+<p>Het is zaterdag, tien <d-word tr="geçe (tien over zeven = yediyi on geçe)" en="past">over</d-word> zeven. Welke trein <d-word tr="biniyor (de trein nemen = trene binmek)" en="takes">neemt</d-word> Mila?</p>
+<a href="#vroeg" tr="19.15 trenine.">De trein van 19.15 uur.</a>
+<a href="#later" tr="19.35 trenine.">De trein van 19.35 uur.</a>
+</d-choice>
+</d-then>
+
+<d-scene id="vroeg">
+<p>Mila wacht en wacht. Er komt geen trein. Het is zaterdag! Ze <d-word tr="biniyor (de trein nemen = trene binmek)" en="takes">neemt</d-word> de trein van vijf <d-word tr="geçe (vijf over half acht = 19.35)" en="past">over</d-word> half acht.</p>
+</d-scene>
+
+<d-scene id="later">
+<p>Goed gelezen! De trein van 19.15 uur rijdt vandaag niet.</p>
+</d-scene>
+
+<d-then after="keuze-2">
+<p>In de trein krijgt Mila een bericht. Het is een foto.</p>
+<p>Ze ziet haar eigen keuken. <d-word tr="başında (aan tafel = masada)" en="at">Aan</d-word> tafel zit een vrouw met een groene bril. Ze drinkt <d-gap note="de thee → warme thee">warme</d-gap> thee. De <d-gap note="de kat → de zwarte kat">zwarte</d-gap> kat van Mila slaapt naast haar.</p>
+<p>Onder de foto <d-word tr="yazıyor" en="it says">staat</d-word>: “Het is hier <d-gap note="İsimden önce değilse (is/zijn ile) sıfat -e almaz: het is gezellig.">gezellig</d-gap>. Kom niet naar huis.”</p>
+<p><b><d-word tr="devam edecek" en="to be continued">Wordt vervolgd</d-word></b></p>
+</d-then>
+
+</d-page>
+</body>
+</html>

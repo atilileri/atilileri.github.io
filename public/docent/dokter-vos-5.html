@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dokter Vos 5</title>
+<meta name="date" content="2026-12-29">
+<meta name="lesson" content="5.2 2.3">
+<meta name="exam" content="reading">
+<meta name="knm" content="">
+<link rel="stylesheet" href="parts/parts.css">
+<script type="module" src="parts/parts.js"></script>
+</head>
+<body>
+<d-page id="dokter-vos-5" kind="mystery">
+
+<d-label>Aflevering 5</d-label>
+<h1>Dokter Vos</h1>
+<img src="pictures/dokter-vos.svg" alt="Een dokter in een witte jas. Naast hem een oranje hand, een blauwe hand en een groene hand.">
+
+<p>Vos is weg. Sanne gelooft het niet. Vos ziet geen kleuren, maar hij vraagt altijd!</p>
+
+<d-choice id="keuze-1">
+<p><d-word tr="nereye (waar … naartoe)" en="where (to)">Waar</d-word> gaat Sanne eerst naartoe?</p>
+<a href="#vos" tr="Vos'a.">Naar Vos.</a>
+<a href="#kramer" tr="Doktor Kramer'e.">Naar dokter Kramer.</a>
+</d-choice>
+
+<d-scene id="vos">
+<p>“Kijk naar de <d-gap note="de deur → de deuren">deuren</d-gap>,” zegt Vos. “Iedereen heeft een <d-word tr="giriş kartı" en="access pass">pas</d-word> nodig.”</p>
+</d-scene>
+
+<d-scene id="kramer">
+<p>Dokter Kramer <d-word tr="oturuyor" en="sits">zit</d-word> op de stoel van Vos. “Een <d-gap note="de stoel → een goede stoel">goede</d-gap> stoel,” zegt hij.</p>
+</d-scene>
+
+<d-then after="keuze-1">
+<p>Sanne kijkt <d-word tr="-e (bilgisayara bakıyor)" en="at">op</d-word> de computer van het ziekenhuis.</p>
+
+<d-text kind="timetable">
+<h2>De deur van kamer 12</h2>
+<table>
+<tr><td>21.30 uur</td><td>dokter Vos</td></tr>
+<tr><td>22.15 uur</td><td>Sanne</td></tr>
+<tr><td>02.40 uur</td><td>dokter Kramer</td></tr>
+<tr><td>07.00 uur</td><td>ontbijt</td></tr>
+</table>
+<p>Na 23.00 uur mag alleen Sanne naar binnen.</p>
+</d-text>
+
+<d-choice id="keuze-2">
+<p>Wie was <d-word tr="içeride" en="inside">binnen</d-word>, maar <d-word tr="izni vardı (mocht niet = izni yoktu)" en="was allowed">mocht</d-word> dat niet?</p>
+<a href="#v" tr="Doktor Vos">Dokter Vos</a>
+<a href="#k" tr="Doktor Kramer">Dokter Kramer</a>
+</d-choice>
+</d-then>
+
+<d-scene id="v">
+<p>Om <d-word tr="dokuz buçuk (21.30)" en="half past nine">half tien</d-word> mag Vos nog naar binnen. Maar wie was er om 02.40 uur?</p>
+</d-scene>
+
+<d-scene id="k">
+<p>Goed gelezen! Om 02.40 uur mag alleen Sanne naar binnen.</p>
+</d-scene>
+
+<d-then after="keuze-2">
+<p>Sanne gaat naar Kramer. Op <d-word tr="onun (erkek)" en="his">zijn</d-word> tafel ligt een <d-gap note="de pen → een groene pen">groene</d-gap> pen.</p>
+<p>“Mooie pen,” zegt ze. “De <d-gap note="het briefje → de briefjes">briefjes</d-gap> voor Vos zijn ook groen.”</p>
+<p>Dokter Kramer zegt niets <d-word tr="artık (niets meer = artık hiçbir şey)" en="any more">meer</d-word>. <d-word tr="onun (erkek)" en="his">Zijn</d-word> gezicht is <d-gap note="İsimden önce değilse (is/zijn ile) sıfat -e almaz: zijn gezicht is wit.">wit</d-gap>.</p>
+<p>Een week later is meneer Dekker weer <d-gap note="İsimden önce değilse (is/zijn ile) sıfat -e almaz. Tersi: ziek.">gezond</d-gap> en is Vos terug. Hij heeft een cadeautje voor Sanne.</p>
+<p>“Een jas,” zegt hij. “Rood. Jouw favoriete kleur.”</p>
+<p>Sanne kijkt naar de <d-gap note="de jas → de groene jas">groene</d-gap> jas.</p>
+<p>“Prachtig,” zegt ze. “Heel rood.”</p>
+<p><b>Einde</b></p>
+</d-then>
+
+</d-page>
+</body>
+</html>

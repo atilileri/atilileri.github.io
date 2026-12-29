@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Het huis zonder ramen 3</title>
+<meta name="date" content="2026-12-29">
+<meta name="lesson" content="5.2 2.3">
+<meta name="exam" content="reading">
+<meta name="knm" content="">
+<link rel="stylesheet" href="parts/parts.css">
+<script type="module" src="parts/parts.js"></script>
+</head>
+<body>
+<d-page id="het-huis-zonder-ramen-3" kind="mystery">
+
+<d-label>Aflevering 3</d-label>
+<h1>Het huis zonder ramen</h1>
+<img src="pictures/huis-zonder-ramen.svg" alt="Een hoog, grijs huis zonder ramen. Heel hoog zit één klein geel raam.">
+
+<p>“Buiten is het <d-gap note="İsimden önce değilse (is/zijn ile) sıfat -e almaz. Tersi: koud.">warm</d-gap>,” zegt Otto. “Er zijn winkels, auto's en ijsjes. En de lucht is <d-gap note="İsimden önce değilse (is/zijn ile) sıfat -e almaz. Tersi: ongezond.">gezond</d-gap>.”</p>
+<p>“Waarom <d-word tr="bulunuyoruz, oturuyoruz" en="are, sit">zitten</d-word> wij dan hier?” vraagt Noor.</p>
+<p>“Dat weet alleen mevrouw Kroon, de baas.” Hij geeft <d-word tr="ona" en="(to) her">haar</d-word> een <d-gap note="de pas → een blauwe pas">blauwe</d-gap> pas. “Voor deur 100.”</p>
+
+<d-choice id="keuze-1">
+<p>Wat zegt Noor?</p>
+<a href="#mee" tr="“Bizimle gelin!”">“Kom met ons mee!”</a>
+<a href="#terug" tr="“Neden hâlâ buradasınız?”">“Waarom bent u hier nog?”</a>
+</d-choice>
+
+<d-scene id="mee">
+<p>“Nee,” zegt Otto. “Mijn <d-gap note="de knie → de knieën">knieën</d-gap> zijn te oud. En mijn dochter is hier.”</p>
+</d-scene>
+
+<d-scene id="terug">
+<p>“Mijn dochter is hier,” zegt Otto. “Zij wil niet <d-gap note="naar buiten = dışarıya">naar</d-gap> buiten.”</p>
+</d-scene>
+
+<d-then after="keuze-1">
+<p>Op deur 100 hangt een bord.</p>
+
+<d-text kind="notice">
+<h2>Alleen voor personeel</h2>
+<p><b>De deur is open:</b><br>maandag, woensdag en vrijdag van 9.00 tot 17.00 uur<br>dinsdag en donderdag van 13.00 tot 17.00 uur</p>
+<p>Van 12.00 tot 13.00 uur heeft het personeel pauze.</p>
+</d-text>
+
+<d-choice id="keuze-2">
+<p>De deur moet open <d-word tr="olmak" en="be">zijn</d-word>, maar er mag geen personeel <d-word tr="olmak" en="be">zijn</d-word>. Wanneer gaat Noor?</p>
+<a href="#dinsdag" tr="Salı günü yarımda.">Dinsdag om half één.</a>
+<a href="#woensdag" tr="Çarşamba günü yarımda.">Woensdag om half één.</a>
+</d-choice>
+</d-then>
+
+<d-scene id="dinsdag">
+<p>De deur is dicht. <d-word tr="-de (salı günü)" en="on">Op</d-word> dinsdag is hij open vanaf één uur. Noor wacht <d-word tr="daha (bir gün daha)" en="another">nog</d-word> een dag.</p>
+</d-scene>
+
+<d-scene id="woensdag">
+<p>Goed gelezen! De deur is open en het personeel eet.</p>
+</d-scene>
+
+<d-then after="keuze-2">
+<p>Achter de deur is een <d-gap note="de gang → een lange gang">lange</d-gap> gang met honderd televisies. Op één televisie slaapt een baby. Op een andere ziet Noor haar eigen bed.</p>
+<p>Ze kijkt naar de <d-gap note="groot → groter → grootst: en büyük">grootste</d-gap> televisie. Daar staat zij, in een lange gang.</p>
+<p>Onder haar <d-word tr="yazıyor" en="it says">staat</d-word>: <b>Het huis zonder ramen. Seizoen 30.</b></p>
+<p><b><d-word tr="devam edecek" en="to be continued">Wordt vervolgd</d-word></b></p>
+</d-then>
+
+</d-page>
+</body>
+</html>
