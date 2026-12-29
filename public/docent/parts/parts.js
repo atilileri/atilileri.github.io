@@ -169,9 +169,9 @@ class DPage extends HTMLElement {
   // A zoomed phone shows only a part of the page, and "fixed" keeps to the whole. So then the window
   // goes to the bottom of the part in sight, in its usual size.
   place() {
-    const { scale, width, height, offsetLeft, offsetTop } = visualViewport;
-    this.window.style = scale < 1.01 ? "" : `inset: 0 auto auto 0; width: ${width * scale}px; transform-origin: 0 0;
-      transform: translate(${offsetLeft}px, ${offsetTop + height}px) scale(${1 / scale}) translateY(-100%)`;
+    const { width, height, offsetLeft, offsetTop } = visualViewport, whole = document.documentElement.clientWidth;
+    this.window.style = whole / width < 1.01 ? "" : `inset: 0 auto auto 0; width: ${whole}px; transform-origin: 0 0;
+      transform: translate(${offsetLeft}px, ${offsetTop + height}px) scale(${width / whole}) translateY(-100%)`;
   }
 
   // Sending: one Discord message per page. The first tap makes it, later taps change it.

@@ -1,6 +1,8 @@
 /* The look of every page. Changed together with parts.js, and checked on every page before it goes live. */
 :root { color-scheme: light; font: 1.4rem/1.6 system-ui, sans-serif; color: #1d1d1f; background: #fffdf8; }
 body { --c: #1d4ed8; max-width: 34rem; margin: 0 auto; padding: 1rem; touch-action: manipulation; } /* two quick taps don't zoom */
+/* A phone that asks for desktop sites gets 980 px, shrunk to its screen. Everything is in rem, so this makes it a phone page again. */
+@media (any-pointer: coarse) and (orientation: portrait) and (min-width: 900px) and (max-width: 1000px) { :root { font-size: 5.7vw; } }
 [hidden] { display: none !important; }
 h1 { font-size: 1.8rem; line-height: 1.2; margin: .2rem 0 1rem; }
 h2 { font-size: 1.25rem; margin: 2rem 0 .5rem; }
@@ -16,7 +18,7 @@ img { display: block; width: 100%; height: auto; border-radius: .8rem; margin: 1
 d-page { display: block; padding-bottom: 12rem; }
 d-page[kind="mystery"] { --c: #7c2d12; }
 d-label { display: block; color: var(--c); font-weight: 700; font-size: .95rem; }
-d-word { cursor: pointer; }
+d-word { cursor: pointer; padding: .2em 0; } /* a finger may also land just above or below the word */
 d-word:active { background: #ffe9a8; }
 d-page[ready] :is(d-scene, d-then):not([open]) { display: none; }
 d-gap { background: #ffe1bd; border-radius: .3rem; padding: .1rem .3rem; }
