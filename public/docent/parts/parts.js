@@ -3,7 +3,7 @@
 const WORD = /\p{L}+(?:['’-]\p{L}+)*/gu;
 const ADDRESS = "docent:address"; // where taps go; put there by verbinden.html, never by a page
 const load = (name) => fetch(new URL(name, import.meta.url)).then((r) => r.json());
-const lists = Promise.all([load("words.json"), load("voices.json")]);
+const lists = Promise.all([load("words.json"), load("voices.json"), load("series.json")]);
 const make = (tag, props = {}, ...kids) => {
   const element = Object.assign(document.createElement(tag), props);
   element.append(...kids);
@@ -20,7 +20,7 @@ const ASKS = [
 
 class DPage extends HTMLElement {
   async connectedCallback() {
-    [this.words, this.voices] = await lists;
+    [this.words, this.voices, this.series] = await lists;
     this.key = "docent:" + this.id;
     this.state = { words: [], gaps: [], choices: [], asks: [], message: null, sent: null };
     try { Object.assign(this.state, JSON.parse(localStorage.getItem(this.key))); } catch {}
@@ -79,7 +79,14 @@ class DPage extends HTMLElement {
         : make("a", { href: src, target: "_blank", rel: "noopener" }, ...kids));
     }
   }
-  // Under the story: the three buttons, start again, and the speakers with their licences.
+  // The episodes beside this one: bram-eet-niet-2 has 1 and 3. series.json says how many there are.
+  episodes() {
+    const [, series, number] = this.id.match(/^(.+)-(\d+)$/) ?? [];
+    return [[+number + 1, "next", "Volgende aflevering →", "Sonraki bölüm"], [number - 1, "previous", "← Vorige aflevering", "Önceki bölüm"]]
+      .filter(([n]) => n >= 1 && n <= this.series[series])
+      .map(([n, className, nl, tr]) => make("a", { className, href: `${series}-${n}.html` }, ...both(nl, tr)));
+  }
+  // Under the story: the next and the previous episode, the three buttons, start again, and the speakers with their licences.
   foot() {
     const used = new Set();
     for (const m of this.textContent.matchAll(WORD)) {
@@ -88,7 +95,9 @@ class DPage extends HTMLElement {
     }
     const speakers = [...used].map((v) => make("li", {}, make("a", { href: v.page, textContent: v.title }), ` · ${v.by} · `, make("a", { href: v.lic, textContent: v.name })));
     this.status = make("p", { className: "status", lang: "tr" });
+    const episodes = this.episodes();
     this.end = make("section", { className: "end", hidden: true },
+      ...(episodes.length ? [make("nav", {}, ...episodes)] : []),
       ...ASKS.map(([id, nl, tr]) => make("button", { value: id }, ...both(nl, tr))),
       this.status,
       make("button", { className: "again" }, ...both("Opnieuw beginnen", "Baştan başla")));

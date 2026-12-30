@@ -11,8 +11,13 @@ img { display: block; width: 100%; height: auto; border-radius: .8rem; margin: 1
 
 /* The front page */
 .pages { padding: 0; list-style: none; }
-.pages a { display: block; padding: .75rem 0; }
+.pages > li > a { display: block; padding: .75rem 0; }
 .pages time { display: block; font-size: .875rem; opacity: .7; }
+.pages .series { display: grid; grid-template-columns: 4.6rem 1fr; gap: .8rem; align-items: start; padding: 1rem 0; border-top: 1px solid #ddd; }
+.series img { width: 4.6rem; height: 4.6rem; object-fit: cover; object-position: 25%; margin: .2rem 0 0; }
+.series h2 { margin: 0 0 .5rem; line-height: 1.3; }
+.series nav { display: flex; flex-wrap: wrap; gap: .4rem; }
+.series nav a { display: grid; place-items: center; box-sizing: border-box; width: 2.45rem; height: 2.45rem; border: 2px solid var(--c); border-radius: .7rem; background: #fff; font-weight: 700; text-decoration: none; }
 
 /* The story. Without JavaScript everything is simply visible. */
 d-page { display: block; padding-bottom: 12rem; }
@@ -30,14 +35,14 @@ d-page[ready] d-gap:not([open]) d-word { display: none; }
 /* Everything that takes the reader somewhere: Dutch, with its Turkish under it */
 d-choice { display: grid; gap: .7rem; margin: 1.5rem 0; }
 d-choice p { margin: 0; font-weight: 700; }
-d-choice a, .end button, d-clip > :is(a, button), .connect button {
+d-choice a, .end :is(a, button), d-clip > :is(a, button), .connect button {
   display: grid; box-sizing: border-box; width: 100%; padding: .7rem 1rem; border: 2px solid var(--c); border-radius: .8rem;
   color: var(--c); background: #fff; font: inherit; line-height: 1.4; text-align: left; text-decoration: none; cursor: pointer;
 }
 :is(d-choice, .end, d-clip, .connect) small { font-size: .95rem; color: #57534e; }
 d-choice[done] a:not([chosen]) { display: none; }
-:is(d-choice a, .end button)[chosen], d-clip > :is(a, button) { background: var(--c); color: #fff; }
-:is(d-choice a, .end button)[chosen] small, d-clip small { color: #fff; }
+:is(d-choice a, .end button)[chosen], .end .next, d-clip > :is(a, button) { background: var(--c); color: #fff; }
+:is(d-choice a, .end button)[chosen] small, .end .next small, d-clip small { color: #fff; }
 d-clip { display: block; margin: 1.2rem 0; }
 iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: .8rem; }
 
@@ -55,6 +60,7 @@ d-text :is(td, th) { padding: .35rem .5rem .35rem 0; text-align: left; border-to
 /* The end */
 footer { margin-top: 2.5rem; font-size: 1.05rem; }
 .end { display: grid; gap: .7rem; padding-top: 1.5rem; border-top: 1px solid #ddd; }
+.end nav { display: grid; gap: .7rem; margin-bottom: 1rem; }
 .end .again { border: 0; padding-inline: 0; background: none; color: #57534e; }
 .status { margin: 0; min-height: 1.5em; font-size: .95rem; color: #166534; }
 details { margin-top: 1rem; color: #57534e; }
